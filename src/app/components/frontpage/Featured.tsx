@@ -5,7 +5,10 @@ import formatTime from "@/app/utils/formatTime";
 const Featured = () => {
   return (
     <>
-      <SectionGeneral title="Featured Events">
+      <SectionGeneral
+        className="bg-background bg-[url(/assets/bg/slider_bg_overlay.png)] bg-cover"
+        title="Featured Events"
+      >
         <FetchFeatured />
       </SectionGeneral>
     </>

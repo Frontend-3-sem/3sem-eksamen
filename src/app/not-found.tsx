@@ -15,7 +15,9 @@ export default function NotFound() {
             <Link href="/">Go back</Link>
           </Button>
         </div>
-        <p className="stackitem text-subtle/25 text-[25rem]">404</p>
+        <p className="stackitem text-subtle/25 text-[25rem] self-center justify-self-center">
+          404
+        </p>
       </section>
     </>
   );
