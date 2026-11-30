@@ -1,7 +1,7 @@
 // Utils
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
-import { div } from "motion/react-client";
+
 
 // Next
 import Link from "next/link";
@@ -31,6 +31,7 @@ const FetchEvents = async ({ page }) => {
         {events.map((event) => (
           <EventCard
             key={event.id}
+            id={event.id}
             w={event.asset.width}
             h={event.asset.height}
             src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`}

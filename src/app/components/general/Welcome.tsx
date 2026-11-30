@@ -106,7 +106,7 @@ function WelcomeHover({
 function WelcomeCard() {
   return (
     <SectionGeneral title="Welcome in nightclub">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center max-w-5xl mx-auto cursor-pointer">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center max-w-5xl mx-auto">
         {images.map((img) => (
           <WelcomeHover
             key={img.src}

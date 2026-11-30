@@ -4,6 +4,7 @@
 // Next
 import Image from "next/image";
 import * as motion from "motion/react-client";
+import Link from "next/link";
 
 // Components
 import Button from "../general/Button";
@@ -58,9 +59,11 @@ const FeaturedCard = ({
             }}
             transition={{ duration: 0.4 }}
           >
-            <Button type="" variant="gradient" className="absolute">
-              Book now
-            </Button>
+            <Link href={`/booking`} className="block">
+              <Button type="" variant="gradient" className="absolute">
+                Book now
+              </Button>
+            </Link>
           </motion.div>
           <motion.div
             className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit p-6 pb-20 bg-background/80"
