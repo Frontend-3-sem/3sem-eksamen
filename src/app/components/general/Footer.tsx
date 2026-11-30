@@ -15,7 +15,7 @@ import Logo from "./Logo";
 
 const Footer = () => {
   return (
-    <footer className="m-6 footerbg pb-12 pt-16 px-8">
+    <footer className="mt-6 footerbg pb-12 pt-16 px-8">
       <div className="grid lg:flex lg:gap-6 lg:justify-between">
         <div className="text-center md:text-left">
           <Logo />

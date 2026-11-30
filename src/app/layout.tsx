@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-1vh min-h-full bg-[url(/assets/bg/pattern_bg.jpg)]">
         <Header />
-        <main className="mx-4.5">{children}</main>
+        <main className="">{children}</main>
         <Footer />
       </body>
     </html>
