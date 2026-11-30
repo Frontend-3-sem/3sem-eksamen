@@ -13,7 +13,7 @@ export type NavigationItem = {
 export const navigation: NavigationItem[] = [
   { href: "/", name: "Home" },
   { href: "/events", name: "Events" },
-  { href: "/book", name: "Book Table" },
+  { href: "/booking", name: "Book Table" },
   { href: "/contact", name: "Contact us" },
 ];
 

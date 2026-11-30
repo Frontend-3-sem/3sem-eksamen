@@ -1,0 +1,51 @@
+// Utils
+
+// Next
+
+import Button from "../general/Button";
+import Link from "next/link";
+
+// Components
+
+const EventId = ({
+  id,
+  ageLimit,
+  time,
+  price,
+  date,
+  open,
+  location,
+  description,
+}) => {
+  return (
+    <article className="grid">
+      <div className="flex flex-wrap items-center mb-8">
+        <p className="uppercase pr-3 mt-4">{location}</p>
+        <p className="text-accent1 pr-3 ">
+          {date} · {time}
+        </p>
+        <p className="pl-3 pr-3 border-l-2 border-subtle-text">DOORS OPEN</p>
+        <p className="pr-3 text-accent1">{open}</p>
+        <p className="pl-3 pr-3 border-l-2 border-subtle-text">START</p>
+        <p className="text-accent1">{open}</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] mt-3">
+        <p className="text-subtle-text mb-5 max-w-xl">{description}</p>
+        <div className="mt-0 flex flex-col items-start md:items-end gap-5">
+          <div className="md:text-right">
+            <h3>{price}</h3>
+            <h3>{ageLimit}</h3>
+          </div>
+
+          <Link href={`/booking?eventId=${id}`}>
+            <Button type="" className="" variant="gradient">
+              Book now
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+export default EventId;

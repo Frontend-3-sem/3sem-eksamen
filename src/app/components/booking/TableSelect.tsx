@@ -22,7 +22,7 @@ const TableSelect = ({ value, onTableChange, tables }) => {
         }))}
       >
         <SelectTrigger className="w-full border border-text focus:outline-0 focus:border-accent1 rounded-none text-(length:--fluid-p)">
-          <SelectValue className="h-50" placeholder="Choose Table" />
+          <SelectValue placeholder="Choose Table" />
         </SelectTrigger>
         <SelectContent
           className="border-2 border-text focus:outline-0 rounded-none bg-background"
