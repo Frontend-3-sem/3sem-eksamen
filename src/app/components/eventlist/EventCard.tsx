@@ -29,7 +29,7 @@ const EventCard = ({
           alt={alt}
           className="w-full"
         ></Image>
-        <div className="p-8">
+        <div className="p-8 bg-background">
           <h3>{title}</h3>
           <div className="flex divide-x-2 divide-subtle-text mb-8">
             <p className="text-accent1 pr-3">

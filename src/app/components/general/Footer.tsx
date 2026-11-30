@@ -7,16 +7,18 @@ import {
   FaFacebookF,
   FaInstagram,
 } from "react-icons/fa6";
+import Image from "next/image";
 
 // Components
 import FooterArticle from "./FooterArticle";
+import Logo from "./Logo";
 
 const Footer = () => {
   return (
     <footer className="m-6 footerbg pb-12 pt-16 px-8">
       <div className="grid lg:flex lg:gap-6 lg:justify-between">
         <div className="text-center md:text-left">
-          <h2>Logo</h2>
+          <Logo />
           <div className="mt-16 mb-12">
             <h3 className="text-accent1">Location</h3>
             <p>Kompagnistræde 278</p>
@@ -32,13 +34,29 @@ const Footer = () => {
           <div className="my-8 lg:my-0">
             <h3 className="text-accent1">News</h3>
             <FooterArticle
-              icon={<FaAngleDown />}
+              icon={
+                <Image
+                  width={100}
+                  height={100}
+                  src="/assets/content-img/recent_post1.jpg"
+                  alt="Article thumbnail"
+                  className="h-full"
+                ></Image>
+              }
               text="Lorem Ipsum is simply dummy text of the printing and typesetting."
               date="April 17, 2026"
               className="my-12"
             />
             <FooterArticle
-              icon={<FaAngleDown />}
+              icon={
+                <Image
+                  width={100}
+                  height={100}
+                  src="/assets/content-img/recent_post2.jpg"
+                  alt="Article thumbnail"
+                  className="h-full"
+                ></Image>
+              }
               text="Lorem Ipsum is simply dummy text of the printing and typesetting."
               date="April 17, 2026"
               className=""
@@ -47,13 +65,13 @@ const Footer = () => {
           <div>
             <h3 className="text-accent1">Posts</h3>
             <FooterArticle
-              icon={<FaXTwitter />}
+              icon={<FaXTwitter className="text-accent1" />}
               text="It is a long established fact that a reader will be distracted by the readable... "
               date="5 hours ago"
               className="my-12"
             />
             <FooterArticle
-              icon={<FaXTwitter />}
+              icon={<FaXTwitter className="text-accent1" />}
               text="It is a long established fact that a reader will be distracted by the readable... "
               date="5 hours ago"
               className=""

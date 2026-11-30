@@ -1,6 +1,13 @@
 import * as z from "zod";
 export const Booking = z.object({
-  name: z.string().nonempty("Input cannot be empty").trim(),
+  name: z
+    .string()
+    .nonempty("Input cannot be empty")
+    .trim()
+    .regex(
+      /^!@#$%^&*()-_=+{}|;:'",.<>?`~0123456789/,
+      "Name can't contain numbers or special characters",
+    ),
   email: z
     .string()
     .includes("@", "Please enter a valid email")

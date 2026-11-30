@@ -2,7 +2,6 @@
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
 
-
 // Next
 import Link from "next/link";
 import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
@@ -49,6 +48,26 @@ const FetchEvents = async ({ page }) => {
               <FaCaretLeft className="border-solid border-2 border-text size-10 p-2" />
             </Link>
           )}
+          <div className="flex justify-center gap-6 items-center">
+            <Link
+              className={` m-0 hover:underline ${page === 1 ? "underline" : ""}`}
+              href={`?page=1`}
+            >
+              1
+            </Link>
+            <Link
+              className={`hover:underline m-0 ${page === 2 ? "underline" : ""}`}
+              href={`?page=2`}
+            >
+              2
+            </Link>
+            <Link
+              className={`hover:underline m-0 ${page === 3 ? "underline" : ""}`}
+              href={`?page=3`}
+            >
+              3
+            </Link>
+          </div>
           {page < totalPages && (
             <Link href={`?page=${page + 1}`}>
               <FaCaretRight className="border-solid border-2 border-text size-10 p-2" />
