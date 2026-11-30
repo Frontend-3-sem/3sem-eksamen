@@ -10,7 +10,7 @@ import Header from "../app/components/general/Header";
 import Footer from "../app/components/general/Footer";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const ubuntu = Ubuntu({
   variable: "--font-ubuntu",
@@ -25,10 +25,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("h-full", "antialiased", ubuntu.variable, "font-sans", inter.variable)}>
-      <body className="min-h-1vh min-h-full">
+    <html
+      lang="en"
+      className={cn(
+        "h-full",
+        "antialiased",
+        ubuntu.variable,
+        "font-sans",
+        inter.variable,
+      )}
+    >
+      <body className="min-h-1vh min-h-full bg-[url(/assets/bg/pattern_bg.jpg)]">
         <Header />
-        <main className="mx-4.5">{children}</main>
+        <main className="">{children}</main>
         <Footer />
       </body>
     </html>

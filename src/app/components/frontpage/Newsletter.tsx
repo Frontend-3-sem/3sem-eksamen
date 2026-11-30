@@ -28,7 +28,7 @@ const Newsletter = () => {
   }
   return (
     <>
-      <section className="flex flex-col items-center py-16">
+      <section className="flex flex-col items-center py-16 bg-background">
         <h3>Want the latest night club news</h3>
         <p>
           Subscribe to our newsletter and never miss an{" "}
