@@ -7,8 +7,8 @@ import { motion } from "motion/react";
 import Image from "next/image";
 
 // Components
-import SectionGeneral from "./SectionGeneral";
-import { Corners } from "./Corners";
+import SectionGeneral from "../general/SectionGeneral";
+import { Corners } from "../general/Corners";
 
 const images = [
   {
