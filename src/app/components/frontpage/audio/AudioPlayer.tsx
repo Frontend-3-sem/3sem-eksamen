@@ -1,10 +1,35 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
-import { FaRegCirclePause, FaRegCirclePlay } from "react-icons/fa6";
+import {
+  FaRegCirclePause,
+  FaRegCirclePlay,
+  FaForwardFast,
+  FaBackwardFast,
+} from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
 
+// Songs
+const songs = [
+  {
+    title: "Euphoria",
+    audio: "/assets/media/euphoria.mp3",
+    image: "/assets/content-img/track1.jpg",
+  },
+  {
+    title: "Black Box Funky",
+    audio: "/assets/media/black-box-funky.mp3",
+    image: "/assets/content-img/track2.jpg",
+  },
+  {
+    title: "Fashion Red Tape",
+    audio: "/assets/media/fashion-red-tape.mp3",
+    image: "/assets/content-img/track5.jpg",
+  },
+];
+
 const AudioPlayer = () => {
+  // useRef & useEffect
   const audioRef = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     audioRef.current?.load();
@@ -15,6 +40,7 @@ const AudioPlayer = () => {
   const [playedTime, setPlayedTime] = useState(0);
   const [songDuration, setSongDuration] = useState(0);
   const [volume, setVolume] = useState(1);
+  const [activeSong, setActiveSong] = useState(0);
 
   const handlePlay = () => {
     if (audioRef.current.paused) {
@@ -50,6 +76,24 @@ const AudioPlayer = () => {
     setIsPlaying(false);
   };
 
+  const handleNextSong = () => {
+    setIsPlaying(false);
+    if (activeSong !== songs.length - 1) {
+      setActiveSong(activeSong + 1);
+    } else {
+      setActiveSong(0);
+    }
+  };
+
+  const handlePreviousSong = () => {
+    setIsPlaying(false);
+    if (activeSong !== 0) {
+      setActiveSong(activeSong - 1);
+    } else {
+      setActiveSong(songs.length - 1);
+    }
+  };
+
   return (
     <>
       <audio
@@ -57,9 +101,10 @@ const AudioPlayer = () => {
         onTimeUpdate={handleTimeChange}
         onLoadedMetadata={handleSongDuration}
         onEnded={handleEnd}
-        src="/assets/media/euphoria.mp3"
+        src={songs[activeSong].audio}
         controls
       ></audio>
+      <p>{songs[activeSong].title}</p>
       <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
         {isPlaying ? <FaRegCirclePause /> : <FaRegCirclePlay />}
       </button>
@@ -77,6 +122,12 @@ const AudioPlayer = () => {
         max={1}
         step={0.1}
       />
+      <button aria-label="Previous song" onClick={handlePreviousSong}>
+        <FaBackwardFast />
+      </button>
+      <button aria-label="Next song" onClick={handleNextSong}>
+        <FaForwardFast />
+      </button>
     </>
   );
 };
