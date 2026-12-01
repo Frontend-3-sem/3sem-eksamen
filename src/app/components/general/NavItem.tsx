@@ -102,7 +102,11 @@ const AnimationLink = ({
           <motion.div
             layoutId="nav-underline"
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="h-full w-full bg-linear-(--gradient-line)"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, rgba(217,217,217,0) 0%, #ff2a70 50.94%, rgba(217,217,217,0) 99.99%)",
+            }}
+            className="h-full w-full"
           />
         )}
       </div>

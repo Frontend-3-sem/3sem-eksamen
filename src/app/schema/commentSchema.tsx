@@ -1,12 +1,11 @@
 import * as z from "zod";
-
 export const Comment = z.object({
   name: z
     .string()
     .nonempty("Input cannot be empty")
     .trim()
     .regex(
-      /^!@#$%^&*()-_=+{}|;:'",.<>?`~0123456789/,
+      /^[\p{L}\s'-]+$/u,
       "Name can't contain numbers or special characters",
     ),
   email: z
@@ -17,4 +16,4 @@ export const Comment = z.object({
   content: z.string().trim(),
 });
 
-export const initialCommentForm = { name: "", content: "" };
+export const initialCommentForm = { name: "", email: "", content: "" };
