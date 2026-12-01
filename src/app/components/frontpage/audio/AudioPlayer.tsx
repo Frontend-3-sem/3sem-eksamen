@@ -14,6 +14,7 @@ const AudioPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [playedTime, setPlayedTime] = useState(0);
   const [songDuration, setSongDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
 
   const handlePlay = () => {
     if (audioRef.current.paused) {
@@ -39,12 +40,23 @@ const AudioPlayer = () => {
     audioRef.current.currentTime = value[0];
   };
 
+  const handleVolume = (value: number[]) => {
+    if (!audioRef.current) return;
+    setVolume(value[0]);
+    audioRef.current.volume = value[0];
+  };
+
+  const handleEnd = () => {
+    setIsPlaying(false);
+  };
+
   return (
     <>
       <audio
         ref={audioRef}
         onTimeUpdate={handleTimeChange}
         onLoadedMetadata={handleSongDuration}
+        onEnded={handleEnd}
         src="/assets/media/euphoria.mp3"
         controls
       ></audio>
@@ -58,6 +70,12 @@ const AudioPlayer = () => {
         onValueChange={handleSeek}
         value={[playedTime]}
         max={songDuration}
+      />
+      <Slider
+        onValueChange={handleVolume}
+        value={[volume]}
+        max={1}
+        step={0.1}
       />
     </>
   );
