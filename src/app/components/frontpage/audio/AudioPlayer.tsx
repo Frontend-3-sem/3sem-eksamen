@@ -5,6 +5,7 @@ import {
   FaRegCirclePlay,
   FaForwardFast,
   FaBackwardFast,
+  FaShuffle,
 } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
@@ -94,6 +95,15 @@ const AudioPlayer = () => {
     }
   };
 
+  const handleShuffle = () => {
+    setIsPlaying(false);
+    let newSong = activeSong;
+    while (newSong === activeSong) {
+      newSong = Math.floor(Math.random() * songs.length);
+    }
+    setActiveSong(newSong);
+  };
+
   return (
     <>
       <audio
@@ -102,7 +112,6 @@ const AudioPlayer = () => {
         onLoadedMetadata={handleSongDuration}
         onEnded={handleEnd}
         src={songs[activeSong].audio}
-        controls
       ></audio>
       <p>{songs[activeSong].title}</p>
       <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
@@ -127,6 +136,9 @@ const AudioPlayer = () => {
       </button>
       <button aria-label="Next song" onClick={handleNextSong}>
         <FaForwardFast />
+      </button>
+      <button aria-label="Shuffle" onClick={handleShuffle}>
+        <FaShuffle />
       </button>
     </>
   );
