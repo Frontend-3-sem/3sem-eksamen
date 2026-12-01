@@ -33,6 +33,12 @@ const AudioPlayer = () => {
     setSongDuration(audioRef.current.duration);
   };
 
+  const handleSeek = (value: number[]) => {
+    if (!audioRef.current) return;
+
+    audioRef.current.currentTime = value[0];
+  };
+
   return (
     <>
       <audio
@@ -48,7 +54,11 @@ const AudioPlayer = () => {
       <p>
         {formatPlayTime(playedTime)} / {formatPlayTime(songDuration)}
       </p>
-      <Slider value={[playedTime]} max={songDuration} />
+      <Slider
+        onValueChange={handleSeek}
+        value={[playedTime]}
+        max={songDuration}
+      />
     </>
   );
 };

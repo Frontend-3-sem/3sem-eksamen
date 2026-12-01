@@ -4,7 +4,7 @@
 
 // Components
 
-const SectionGeneral = ({ title, children, className }) => {
+const SectionGeneral = ({ title, children, className = "" }) => {
   return (
     <>
       <section className={`${className} flex flex-col items-center mt-30`}>
