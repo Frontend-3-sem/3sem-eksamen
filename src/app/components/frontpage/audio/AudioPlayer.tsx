@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { FaRegCirclePause, FaRegCirclePlay } from "react-icons/fa6";
+import formatPlayTime from "@/app/utils/formatPlayTime";
 
 const AudioPlayer = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -22,6 +23,7 @@ const AudioPlayer = () => {
   const handleTimeChange = () => {
     setPlayedTime(audioRef.current.currentTime);
   };
+
   return (
     <>
       <audio
@@ -33,7 +35,7 @@ const AudioPlayer = () => {
       <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
         {isPlaying ? <FaRegCirclePause /> : <FaRegCirclePlay />}
       </button>
-      <p>{playedTime}</p>
+      <p>{formatPlayTime(playedTime)}</p>
     </>
   );
 };
