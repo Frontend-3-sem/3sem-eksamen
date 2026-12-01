@@ -56,7 +56,6 @@ function WelcomeHover({
     <motion.section
       className="group relative overflow-hidden"
       initial="rest"
-      animate="rest"
       whileHover="hover"
     >
       <Image src={src} width={458} height={573} alt={alt} />
@@ -86,7 +85,7 @@ function WelcomeHover({
           width={200}
           height={250}
           alt={iconAlt}
-          className="shrink-0 border-2 border-accent1 rounded-xs aspect-square size-14 mb-5 text-accent1 py-3"
+          className="shrink-0 border-2 border-accent1 rounded-xs aspect-square size-14 mb-5 text-accent1 py-4"
         />
 
         <p className="text-text text-center uppercase">{title}</p>

@@ -40,6 +40,7 @@ export default async function EventPage({
         <Image
           width={event.asset.width}
           height={event.asset.height}
+          loading="eager"
           src="/assets/content-img/event-hero.png"
           alt={event.asset.alt}
           className="w-full aspect-21/8 object-top object-cover"
@@ -64,6 +65,8 @@ export default async function EventPage({
           {comments.map((comment) => (
             <Comment
               key={comment.id}
+              id={comment.id}
+              eventId={event.id}
               name={comment.name}
               date={formatYear(comment.date)}
               content={comment.content}
