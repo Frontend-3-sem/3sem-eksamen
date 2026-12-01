@@ -4,10 +4,12 @@
 // Next
 import Link from "next/link";
 import { useActivePath, navigation } from "@/app/helper";
+import { useRef } from "react";
 
 // Components
 
 const BurgerMenu = () => {
+  const popoverRef = useRef<HTMLDivElement>(null);
   const isActivePath = useActivePath();
   return (
     <>
@@ -16,7 +18,7 @@ const BurgerMenu = () => {
           type="button"
           popoverTarget="my-popover"
           aria-label="Open menu"
-          className="relative cursor-pointer flex items-center justify-center [anchor-name:--burger] group-has-[:popover-open]:opacity-0"
+          className="relative cursor-pointer flex items-center size-7 justify-center [anchor-name:--burger] group-has-[:popover-open]:opacity-0"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -33,6 +35,7 @@ const BurgerMenu = () => {
         </button>
 
         <div
+          ref={popoverRef}
           id="my-popover"
           popover="auto"
           className="fixed bg-transparent text-white inset-0 w-full h-full m-0 md:hidden backdrop:bg-black/90"
@@ -42,7 +45,7 @@ const BurgerMenu = () => {
             popoverTarget="my-popover"
             popoverTargetAction="hide"
             aria-label="Close menu"
-            className="relative flex cursor-pointer items-center justify-center [position-anchor:--burger] [top-anchor(center)] [left-anchor(center)]"
+            className="fixed right-12 top-8 flex size-7 cursor-pointer items-center justify-center hover:text-accent1"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +56,7 @@ const BurgerMenu = () => {
             >
               <path
                 d="M16.5491 12L23.372 5.17705C24.2093 4.33977 24.2093 2.98227 23.372 2.14432L21.8557 0.627955C21.0184 -0.209318 19.6609 -0.209318 18.823 0.627955L12 7.45091L5.17705 0.627955C4.33977 -0.209318 2.98227 -0.209318 2.14432 0.627955L0.627955 2.14432C-0.209318 2.98159 -0.209318 4.33909 0.627955 5.17705L7.45091 12L0.627955 18.823C-0.209318 19.6602 -0.209318 21.0177 0.627955 21.8557L2.14432 23.372C2.98159 24.2093 4.33977 24.2093 5.17705 23.372L12 16.5491L18.823 23.372C19.6602 24.2093 21.0184 24.2093 21.8557 23.372L23.372 21.8557C24.2093 21.0184 24.2093 19.6609 23.372 18.823L16.5491 12Z"
-                fill="white"
+                fill="currentColor"
               />
             </svg>
           </button>
@@ -63,6 +66,7 @@ const BurgerMenu = () => {
               <li key={href}>
                 <Link
                   href={href}
+                  onClick={() => popoverRef.current?.hidePopover()}
                   className={isActivePath(href) ? "text-accent1" : "text-white"}
                 >
                   <span>{name}</span>

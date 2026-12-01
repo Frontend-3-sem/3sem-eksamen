@@ -126,20 +126,29 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                   height={current.height}
                   className="h-full w-full object-cover"
                 />
-                <FaCaretLeft
-                  className="absolute left-2 top-1/2 z-20 size-10 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 md:-left-14 lg:-left-25 md:bg-transparent"
+
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  className="absolute left-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-left-14 lg:-left-25 md:bg-transparent"
                   onClick={(e) => {
                     e.stopPropagation();
                     goToPreviousImage();
                   }}
-                />
-                <FaCaretRight
-                  className="absolute right-2 top-1/2 z-20 size-10 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 md:-right-14 lg:-right-25 md:bg-transparent"
+                >
+                  <FaCaretLeft className="size-6" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  className="absolute right-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-right-14 lg:-right-25 md:bg-transparent"
                   onClick={(e) => {
                     e.stopPropagation();
                     goToNextImage();
                   }}
-                />
+                >
+                  <FaCaretRight className="size-6" />
+                </button>
 
                 <span className="absolute inset-0 border-accent1 border-b z-10 pointer-events-none" />
                 <div className="absolute aspect-square h-12 bottom-0 right-0 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
