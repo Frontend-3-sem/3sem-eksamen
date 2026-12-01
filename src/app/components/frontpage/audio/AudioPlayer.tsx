@@ -4,7 +4,10 @@ import { FaRegCirclePause, FaRegCirclePlay } from "react-icons/fa6";
 
 const AudioPlayer = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  //   States
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playedTime, setPlayedTime] = useState(0);
 
   const handlePlay = () => {
     if (audioRef.current.paused) {
@@ -15,12 +18,22 @@ const AudioPlayer = () => {
       setIsPlaying(false);
     }
   };
+
+  const handleTimeChange = () => {
+    setPlayedTime(audioRef.current.currentTime);
+  };
   return (
     <>
-      <audio ref={audioRef} src="/assets/media/euphoria.mp3" controls></audio>
+      <audio
+        ref={audioRef}
+        onTimeUpdate={handleTimeChange}
+        src="/assets/media/euphoria.mp3"
+        controls
+      ></audio>
       <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
         {isPlaying ? <FaRegCirclePause /> : <FaRegCirclePlay />}
       </button>
+      <p>{playedTime}</p>
     </>
   );
 };
