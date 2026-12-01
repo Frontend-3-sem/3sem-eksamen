@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect } from "react";
 import { FaRegCirclePause, FaRegCirclePlay } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
+import { Slider } from "@/components/ui/slider";
 
 const AudioPlayer = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -47,6 +48,7 @@ const AudioPlayer = () => {
       <p>
         {formatPlayTime(playedTime)} / {formatPlayTime(songDuration)}
       </p>
+      <Slider value={[playedTime]} max={songDuration} />
     </>
   );
 };
