@@ -6,10 +6,13 @@ import {
   FaForwardFast,
   FaBackwardFast,
   FaShuffle,
+  FaCaretLeft,
+  FaCaretRight,
 } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
 import Image from "next/image";
+import { button } from "motion/react-client";
 
 // Songs
 const songs = [
@@ -44,6 +47,8 @@ const songs = [
     image: "/assets/content-img/track7.jpg",
   },
 ];
+const VISIBLE_SONGS = 5;
+const maxStartIndex = songs.length - VISIBLE_SONGS;
 
 const AudioPlayer = () => {
   // useRef & useEffect
@@ -58,6 +63,7 @@ const AudioPlayer = () => {
   const [songDuration, setSongDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [activeSong, setActiveSong] = useState(0);
+  const [startIndex, setStartIndex] = useState(0);
 
   const handlePlay = () => {
     if (audioRef.current.paused) {
@@ -120,6 +126,25 @@ const AudioPlayer = () => {
     setActiveSong(newSong);
   };
 
+  const handleImageClick = (index: number) => {
+    setIsPlaying(false);
+    setActiveSong(index);
+  };
+
+  const handleCarouselLeft = () => {
+    if (startIndex > 0) {
+      setStartIndex(startIndex - 1);
+    }
+  };
+  const handleCarouselRight = () => {
+    if (startIndex < maxStartIndex) {
+      setStartIndex(startIndex + 1);
+    }
+  };
+
+  const isDisabledLeft = startIndex === 0;
+  const isDisabledRight = startIndex >= maxStartIndex;
+
   return (
     <>
       <audio
@@ -161,6 +186,37 @@ const AudioPlayer = () => {
       </button>
       <button aria-label="Shuffle" onClick={handleShuffle}>
         <FaShuffle />
+      </button>
+      {songs
+        .slice(startIndex, startIndex + VISIBLE_SONGS)
+        .map((song, index) => {
+          return (
+            <button
+              key={song.title}
+              aria-label={`${song.title} song cover`}
+              onClick={() => handleImageClick(index + startIndex)}
+            >
+              <Image width={200} height={200} src={song.image} alt="" />
+            </button>
+          );
+        })}
+      <button
+        aria-label="Song carousel left"
+        onClick={handleCarouselLeft}
+        disabled={isDisabledLeft}
+      >
+        <FaCaretLeft
+          className={`border-solid border-2 border-text size-10 p-2 ${isDisabledLeft ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+        />
+      </button>
+      <button
+        aria-label="Song carousel right"
+        onClick={handleCarouselRight}
+        disabled={isDisabledRight}
+      >
+        <FaCaretRight
+          className={`border-solid border-2 border-text size-10 p-2 ${isDisabledRight ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+        />
       </button>
     </>
   );
