@@ -144,7 +144,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                 className="relative min-w-0 max-w-3xl flex-1 flex-col max-h-full bg-black"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="relative">
+                <div className="relative aspect-5/3">
                   <Image
                     key={current.src}
                     src={current.src}
