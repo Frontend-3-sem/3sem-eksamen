@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
+import Image from "next/image";
 
 // Songs
 const songs = [
@@ -26,6 +27,21 @@ const songs = [
     title: "Fashion Red Tape",
     audio: "/assets/media/fashion-red-tape.mp3",
     image: "/assets/content-img/track5.jpg",
+  },
+  {
+    title: "Club Music",
+    audio: "/assets/media/sub_clair-club-music-624240.mp3",
+    image: "/assets/content-img/track4.jpg",
+  },
+  {
+    title: "Club Party Dance Music",
+    audio: "/assets/media/monume-club-party-dance-music-629788.mp3",
+    image: "/assets/content-img/track6.jpg",
+  },
+  {
+    title: "Speed Garage",
+    audio: "/assets/media/alex-morgan-speed-garage-601092.mp3",
+    image: "/assets/content-img/track7.jpg",
   },
 ];
 
@@ -113,6 +129,12 @@ const AudioPlayer = () => {
         onEnded={handleEnd}
         src={songs[activeSong].audio}
       ></audio>
+      <Image
+        width={200}
+        height={200}
+        src={songs[activeSong].image}
+        alt={`${songs[activeSong].title} song cover`}
+      />
       <p>{songs[activeSong].title}</p>
       <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
         {isPlaying ? <FaRegCirclePause /> : <FaRegCirclePlay />}
