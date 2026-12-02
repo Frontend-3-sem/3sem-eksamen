@@ -8,6 +8,7 @@ import Comment from "@/app/components/eventlist/Comment";
 import CommentForm from "@/app/components/eventlist/CommentForm";
 import { Suspense } from "react";
 import SkeletonEvent from "@/components/ui/skeletonEvent";
+import Header from "@/app/components/general/Header";
 
 async function fetchEvent(id: string) {
   const response = await fetch(
@@ -46,6 +47,7 @@ async function EventContent({ id }: { id: string }) {
 
   return (
     <>
+      <Header />
       <PageHeader title={event.title} />
       <div className="mx-auto max-w-5xl">
         <Image

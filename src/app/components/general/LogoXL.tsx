@@ -8,14 +8,14 @@ import Image from "next/image";
 const LogoXL = () => {
   return (
     <>
-      <a href="/">
+      <div className="flex flex-col items-center mx-auto">
         <Image
           width={500}
           height={500}
           src="/logoxl.svg"
           alt="Nightclub Logo"
           loading="eager"
-          className="h-auto w-80 sm:w-100 md:w-125 lg:w-150 xl:w-180 2xl:w-200"
+          className="h-auto w-70 sm:w-90 md:w-115 lg:w-140 xl:w-170 2xl:w-190"
         ></Image>
         <Image
           width={500}
@@ -23,9 +23,9 @@ const LogoXL = () => {
           src="/assets/bottom_line.png"
           alt="Neon pink line"
           loading="eager"
-          className="h-auto w-80 sm:w-100 md:w-125 lg:w-150 xl:w-180 2xl:w-200 mt-2"
+          className="h-auto w-70 sm:w-90 md:w-115 lg:w-140 xl:w-170 2xl:w-190 mt-2"
         ></Image>
-      </a>
+      </div>
     </>
   );
 };

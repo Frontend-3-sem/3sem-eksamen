@@ -5,6 +5,7 @@
 // Components
 import BookingForm from "@/app/components/booking/BookingForm";
 import PageHeader from "@/app/components/general/PageHeader";
+import Header from "@/app/components/general/Header";
 
 const Booking = async () => {
   const url = `${process.env.NEXT_PUBLIC_API_URL}/events`;
@@ -30,6 +31,7 @@ const Booking = async () => {
   return (
     <>
       <div>
+        <Header />
         <PageHeader title="Book table" />
         <BookingForm events={events} tables={tables} />
       </div>
