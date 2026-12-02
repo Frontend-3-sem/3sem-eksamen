@@ -11,13 +11,24 @@ const TableElement = ({
   className,
   onTableSelect,
   isSelected,
+  locked,
+  onLockedClick,
 }) => {
+  function handleClick() {
+    console.log("klik", locked);
+    if (locked) {
+      onLockedClick();
+      return;
+    }
+    onTableSelect(tableId, "bookingh1");
+  }
   return (
     <>
       <button
-        className={`stackcontainer hover:underline hover:decoration-accent1 hover:underline-offset-4 ${reserved ? "cursor-default" : "cursor-pointer"}`}
-        onClick={() => onTableSelect(tableId, "bookingh1")}
+        className={`stackcontainer hover:underline hover:decoration-accent1 hover:underline-offset-4 ${reserved ? "cursor-default" : "cursor-pointer"} ${locked ? "opacity-50 hover:decoration-transparent cursor-default" : "cursor-pointer"}`}
+        onClick={handleClick}
         disabled={reserved}
+        aria-disabled={locked}
       >
         <Image
           width={300}

@@ -12,7 +12,6 @@ import { useSearchParams } from "next/navigation";
 import Button from "../general/Button";
 import EventSelect from "./EventSelect";
 import TableOverview from "./TableOverview";
-import TableSelect from "./TableSelect";
 
 const BookingForm = ({ events, tables }) => {
   const searchParams = useSearchParams();
@@ -30,6 +29,7 @@ const BookingForm = ({ events, tables }) => {
     eventId: chosenEvent ? chosenEvent.id : initialBookingForm.eventId,
   });
   const [reservations, setReservations] = useState([]);
+  const [showEventHint, setShowEventHint] = useState(false);
 
   useEffect(() => {
     if (state.success) setFormFields(initialBookingForm);
@@ -75,6 +75,13 @@ const BookingForm = ({ events, tables }) => {
     const element = document.getElementById(id);
     element?.scrollIntoView({ behavior: "smooth" });
   }
+
+  function handleLockedClick() {
+    setShowEventHint(true);
+    document
+      .getElementById("event-field")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
   return (
     <>
       <TableOverview
@@ -82,7 +89,10 @@ const BookingForm = ({ events, tables }) => {
         selectedTable={formFields.table}
         reservations={reservations}
         tables={tables}
+        locked={!formFields.eventId}
+        onLockedClick={handleLockedClick}
       />
+
       <section className="flex flex-col items-center pb-16">
         <h1 id="bookingh1" className="py-16 w-2/3">
           Book a Table
@@ -115,13 +125,17 @@ const BookingForm = ({ events, tables }) => {
                 <p className="mt-2 text-accent1">
                   {state.fieldErrors.email[0]}
                 </p>
-              )}{" "}
+              )}
             </div>
             <div>
-              <TableSelect
-                tables={tables}
+              <input
+                type="number"
+                name="table"
+                placeholder="Table number"
+                onChange={handleChange}
                 value={formFields.table}
-                onTableChange={handleTableSelect}
+                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
+                readOnly
               />
               {state.fieldErrors?.table?.[0] && (
                 <p className="mt-2 text-accent1">
@@ -134,6 +148,7 @@ const BookingForm = ({ events, tables }) => {
                 type="number"
                 name="guests"
                 placeholder="Number of Guests"
+                max="8"
                 value={formFields.guests}
                 onChange={handleChange}
                 className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
@@ -144,12 +159,17 @@ const BookingForm = ({ events, tables }) => {
                 </p>
               )}
             </div>
-            <div>
+            <div id="event-field">
               <EventSelect
                 events={events}
                 value={formFields.eventId}
                 onSelectChange={handleSelect}
               />
+              {showEventHint && !formFields.eventId && (
+                <p className="mt-2 text-accent1">
+                  Choose an event before you pick a table.
+                </p>
+              )}
               {state.fieldErrors?.eventId?.[0] && (
                 <p className="mt-2 text-accent1">
                   {state.fieldErrors.eventId[0]}
