@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { Corners } from "../general/Corners";
 import Button from "../general/Button";
@@ -25,6 +25,19 @@ type Props = {
 function GalleryMotion({ images, index, className = "" }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
 
   const thumb = images[index];
   const current = images[activeImage];
@@ -54,6 +67,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           className="h-full"
           initial={{ x: -120, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{
             ease: "easeOut",
             duration: 0.8,
@@ -75,97 +89,105 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           <Corners />
         </motion.span>
       </motion.section>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center gap-3 p-5"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
-          >
-            <div
-              className="absolute top-8 right-10 z-50 hover:text-accent1"
-              onClick={() => setIsOpen(false)}
-            >
-              <button
-                type="button"
-                aria-label="Close image"
-                className="cursor-pointer"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    className="hover:fill-accent1"
-                    d="M16.5491 12L23.372 5.17705C24.2093 4.33977 24.2093 2.98227 23.372 2.14432L21.8557 0.627955C21.0184 -0.209318 19.6609 -0.209318 18.823 0.627955L12 7.45091L5.17705 0.627955C4.33977 -0.209318 2.98227 -0.209318 2.14432 0.627955L0.627955 2.14432C-0.209318 2.98159 -0.209318 4.33909 0.627955 5.17705L7.45091 12L0.627955 18.823C-0.209318 19.6602 -0.209318 21.0177 0.627955 21.8557L2.14432 23.372C2.98159 24.2093 4.33977 24.2093 5.17705 23.372L12 16.5491L18.823 23.372C19.6602 24.2093 21.0184 24.2093 21.8557 23.372L23.372 21.8557C24.2093 21.0184 24.2093 19.6609 23.372 18.823L16.5491 12Z"
-                    fill="white"
-                  />
-                </svg>
-              </button>
-            </div>
+      <dialog
+        ref={dialogRef}
+        aria-label="Gallery image viewer"
+        className="fixed inset-0 m-auto h-full w-full max-h-none max-w-none bg-transparent p-5 text-white backdrop:bg-black/90"
+        onClose={() => setIsOpen(false)}
+        onCancel={(e) => {
+          e.preventDefault();
+          setIsOpen(false);
+        }}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) {
+            setIsOpen(false);
+          }
+        }}
+      >
+        <AnimatePresence>
+          {isOpen && (
             <motion.div
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              transition={{ duration: 0.3 }}
-              className="relative min-w-0 max-w-3xl flex-1 flex-col max-h-full bg-black"
-              onClick={(e) => e.stopPropagation()}
+              className="flex min-h-full items-center justify-center gap-3"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             >
-              <div className="relative">
-                <Image
-                  key={current.src}
-                  src={current.src}
-                  alt={current.alt}
-                  width={current.width}
-                  height={current.height}
-                  className="h-full w-full object-cover"
-                />
-
+              <div
+                className="absolute top-8 right-10 z-50 hover:text-accent1"
+                onClick={() => setIsOpen(false)}
+              >
                 <button
                   type="button"
-                  aria-label="Previous image"
-                  className="absolute left-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-left-14 lg:-left-25 md:bg-transparent"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goToPreviousImage();
-                  }}
+                  aria-label="Close image"
+                  className="cursor-pointer"
                 >
-                  <FaCaretLeft className="size-6" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      className="hover:fill-accent1"
+                      d="M16.5491 12L23.372 5.17705C24.2093 4.33977 24.2093 2.98227 23.372 2.14432L21.8557 0.627955C21.0184 -0.209318 19.6609 -0.209318 18.823 0.627955L12 7.45091L5.17705 0.627955C4.33977 -0.209318 2.98227 -0.209318 2.14432 0.627955L0.627955 2.14432C-0.209318 2.98159 -0.209318 4.33909 0.627955 5.17705L7.45091 12L0.627955 18.823C-0.209318 19.6602 -0.209318 21.0177 0.627955 21.8557L2.14432 23.372C2.98159 24.2093 4.33977 24.2093 5.17705 23.372L12 16.5491L18.823 23.372C19.6602 24.2093 21.0184 24.2093 21.8557 23.372L23.372 21.8557C24.2093 21.0184 24.2093 19.6609 23.372 18.823L16.5491 12Z"
+                      fill="white"
+                    />
+                  </svg>
                 </button>
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  className="absolute right-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-right-14 lg:-right-25 md:bg-transparent"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goToNextImage();
-                  }}
-                >
-                  <FaCaretRight className="size-6" />
-                </button>
-
-                <span className="absolute inset-0 border-accent1 border-b z-10 pointer-events-none" />
-                <div className="absolute aspect-square h-12 bottom-0 right-0 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
               </div>
-              <div className="flex flex-col gap-3 bg-black p-5">
-                <p className="font-bold uppercase">{current.title}</p>
-                <p className="opacity-70 mt-2">{current.text}</p>
-                <div className="self-end">
-                  <Button type="button" variant="primary" className="">
-                    Read more
-                  </Button>
+              <motion.div
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+                className="relative min-w-0 max-w-3xl flex-1 flex-col max-h-full bg-black"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="relative">
+                  <Image
+                    key={current.src}
+                    src={current.src}
+                    alt={current.alt}
+                    width={current.width}
+                    height={current.height}
+                    className="h-full w-full object-cover"
+                  />
+
+                  <button
+                    type="button"
+                    aria-label="Previous image"
+                    className="absolute left-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-left-14 lg:-left-25 md:bg-transparent"
+                    onClick={goToPreviousImage}
+                  >
+                    <FaCaretLeft className="size-6" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    className="absolute right-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-right-14 lg:-right-25 md:bg-transparent"
+                    onClick={goToNextImage}
+                  >
+                    <FaCaretRight className="size-6" />
+                  </button>
+
+                  <span className="absolute inset-0 border-accent1 border-b z-10 pointer-events-none" />
+                  <div className="absolute aspect-square h-12 bottom-0 right-0 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
                 </div>
-              </div>
+                <div className="flex flex-col gap-3 bg-black p-5">
+                  <p className="font-bold uppercase">{current.title}</p>
+                  <p className="opacity-70 mt-2">{current.text}</p>
+                  <div className="self-end">
+                    <Button type="button" variant="primary" className="">
+                      Read more
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </dialog>
     </>
   );
 }

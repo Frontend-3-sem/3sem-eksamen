@@ -18,14 +18,22 @@ type GalleryImg = {
 };
 
 async function fetchGallery(): Promise<GalleryImg[]> {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/gallery`);
-  if (!response.ok) return [];
-  const img: GalleryImg[] = await response.json();
-  return img.slice(0, 7);
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/gallery`);
+
+    if (!response.ok) return [];
+
+    const img: GalleryImg[] = await response.json();
+    return img.slice(0, 7);
+  } catch (error) {
+    console.error("Could not fetch gallery:", error);
+    return [];
+  }
 }
 
 async function GalleryCard() {
   const gallery = await fetchGallery();
+
   const images = gallery.map((img) => ({
     src: `${process.env.NEXT_PUBLIC_API_URL}${img.asset.url}`,
     alt: img.asset.alt,

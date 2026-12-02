@@ -15,12 +15,12 @@ const LogoXL = () => {
           <motion.div
             initial={{ opacity: 0, rotateX: 80 }}
             animate={{
-              opacity: [0, 0.2, 1],
+              opacity: [0, 0.1, 1],
               rotateX: 0,
             }}
             transition={{
               duration: 1.6,
-              delay: 1,
+              delay: 0.5,
               ease: "easeInOut",
             }}
           >
