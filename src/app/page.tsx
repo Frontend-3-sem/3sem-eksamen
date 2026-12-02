@@ -10,6 +10,7 @@ export default function Home() {
   return (
     <>
       <h1>Hej verden</h1>
+      <AudioPlayer />
       <LogoXL />
       <Welcome />
       <Featured />

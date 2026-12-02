@@ -1,0 +1,263 @@
+"use client";
+import { useRef, useState, useEffect } from "react";
+import {
+  FaRegCirclePause,
+  FaRegCirclePlay,
+  FaForwardFast,
+  FaBackwardFast,
+  FaShuffle,
+  FaCaretLeft,
+  FaCaretRight,
+  FaVolumeHigh,
+} from "react-icons/fa6";
+import formatPlayTime from "@/app/utils/formatPlayTime";
+import { Slider } from "@/components/ui/slider";
+import Image from "next/image";
+import SectionGeneral from "../../general/SectionGeneral";
+
+// Songs
+const songs = [
+  {
+    title: "Euphoria",
+    audio: "/assets/media/euphoria.mp3",
+    image: "/assets/content-img/cover1.jpg",
+  },
+  {
+    title: "Black Box Funky",
+    audio: "/assets/media/black-box-funky.mp3",
+    image: "/assets/content-img/cover2.jpg",
+  },
+  {
+    title: "Fashion Red Tape",
+    audio: "/assets/media/fashion-red-tape.mp3",
+    image: "/assets/content-img/cover5.jpg",
+  },
+  {
+    title: "Club Music",
+    audio: "/assets/media/sub_clair-club-music-624240.mp3",
+    image: "/assets/content-img/cover4.jpg",
+  },
+  {
+    title: "Club Party Dance Music",
+    audio: "/assets/media/monume-club-party-dance-music-629788.mp3",
+    image: "/assets/content-img/cover6.jpg",
+  },
+  {
+    title: "Speed Garage",
+    audio: "/assets/media/alex-morgan-speed-garage-601092.mp3",
+    image: "/assets/content-img/cover7.jpg",
+  },
+];
+const VISIBLE_SONGS = 5;
+const maxStartIndex = songs.length - VISIBLE_SONGS;
+
+const AudioPlayer = () => {
+  // useRef & useEffect
+  const audioRef = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    audioRef.current?.load();
+  }, []);
+
+  //   States
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playedTime, setPlayedTime] = useState(0);
+  const [songDuration, setSongDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [activeSong, setActiveSong] = useState(0);
+  const [startIndex, setStartIndex] = useState(0);
+
+  const handlePlay = () => {
+    if (audioRef.current.paused) {
+      audioRef.current.play();
+      setIsPlaying(true);
+    } else {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleTimeChange = () => {
+    setPlayedTime(audioRef.current.currentTime);
+  };
+
+  const handleSongDuration = () => {
+    setSongDuration(audioRef.current.duration);
+  };
+
+  const handleSeek = (value: number[]) => {
+    if (!audioRef.current) return;
+
+    audioRef.current.currentTime = value[0];
+  };
+
+  const handleVolume = (value: number[]) => {
+    if (!audioRef.current) return;
+    setVolume(value[0]);
+    audioRef.current.volume = value[0];
+  };
+
+  const handleEnd = () => {
+    setIsPlaying(false);
+  };
+
+  const handleNextSong = () => {
+    setIsPlaying(false);
+    if (activeSong !== songs.length - 1) {
+      setActiveSong(activeSong + 1);
+    } else {
+      setActiveSong(0);
+    }
+  };
+
+  const handlePreviousSong = () => {
+    setIsPlaying(false);
+    if (activeSong !== 0) {
+      setActiveSong(activeSong - 1);
+    } else {
+      setActiveSong(songs.length - 1);
+    }
+  };
+
+  const handleShuffle = () => {
+    setIsPlaying(false);
+    let newSong = activeSong;
+    while (newSong === activeSong) {
+      newSong = Math.floor(Math.random() * songs.length);
+    }
+    setActiveSong(newSong);
+  };
+
+  const handleImageClick = (index: number) => {
+    setIsPlaying(false);
+    setActiveSong(index);
+  };
+
+  const handleCarouselLeft = () => {
+    if (startIndex > 0) {
+      setStartIndex(startIndex - 1);
+    }
+  };
+  const handleCarouselRight = () => {
+    if (startIndex < maxStartIndex) {
+      setStartIndex(startIndex + 1);
+    }
+  };
+
+  const isDisabledLeft = startIndex === 0;
+  const isDisabledRight = startIndex >= maxStartIndex;
+
+  return (
+    <>
+      <SectionGeneral title="Night Club Track" className="bg-background">
+        <audio
+          ref={audioRef}
+          onTimeUpdate={handleTimeChange}
+          onLoadedMetadata={handleSongDuration}
+          onEnded={handleEnd}
+          src={songs[activeSong].audio}
+        ></audio>
+        <div className="flex w-full">
+          <Image
+            width={200}
+            height={200}
+            src={songs[activeSong].image}
+            alt={`${songs[activeSong].title} song cover`}
+            className="w-1/4 h-auto"
+          />
+          <div className="w-full px-8 flex flex-col justify-center">
+            <h3>{songs[activeSong].title}</h3>
+            <Slider
+              onValueChange={handleSeek}
+              value={[playedTime]}
+              max={songDuration}
+              className="w-full mt-16"
+            />
+            <div className="flex justify-between items-center mt-8">
+              <div className="flex w-fit items-center">
+                <p>{formatPlayTime(playedTime)}</p>
+                <span className="mt-0 px-1">/</span>
+                <p>{formatPlayTime(songDuration)}</p>
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <button aria-label="Previous song" onClick={handlePreviousSong}>
+                  <FaBackwardFast className="size-4" />
+                </button>
+                <button
+                  aria-label={isPlaying ? "Pause" : "Play"}
+                  onClick={handlePlay}
+                >
+                  {isPlaying ? (
+                    <FaRegCirclePause className="size-10" />
+                  ) : (
+                    <FaRegCirclePlay className="size-10" />
+                  )}
+                </button>
+                <button aria-label="Next song" onClick={handleNextSong}>
+                  <FaForwardFast className="size-4" />
+                </button>
+                <button aria-label="Shuffle" onClick={handleShuffle}>
+                  <FaShuffle className="size-4" />
+                </button>
+              </div>
+              <div className="flex w-1/5 items-center gap-4">
+                <FaVolumeHigh className="size-6" />
+                <Slider
+                  onValueChange={handleVolume}
+                  value={[volume]}
+                  max={1}
+                  step={0.1}
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="flex w-full justify-between gap-4 mt-0">
+          <button
+            aria-label="Song carousel left"
+            onClick={handleCarouselLeft}
+            disabled={isDisabledLeft}
+          >
+            <FaCaretLeft
+              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledLeft ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+            />
+          </button>
+          <div className="flex w-full">
+            {songs
+              .slice(startIndex, startIndex + VISIBLE_SONGS)
+              .map((song, index) => {
+                return (
+                  <button
+                    key={song.title}
+                    aria-label={`${song.title} song cover`}
+                    onClick={() => handleImageClick(index + startIndex)}
+                    className="w-1/5"
+                  >
+                    <Image
+                      width={200}
+                      height={200}
+                      src={song.image}
+                      alt=""
+                      className="w-full h-auto"
+                    />
+                  </button>
+                );
+              })}{" "}
+          </div>
+          <button
+            aria-label="Song carousel right"
+            onClick={handleCarouselRight}
+            disabled={isDisabledRight}
+          >
+            <FaCaretRight
+              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledRight ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+            />
+          </button>
+        </div>
+      </SectionGeneral>
+    </>
+  );
+};
+
+export default AudioPlayer;
