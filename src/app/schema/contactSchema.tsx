@@ -4,7 +4,7 @@ export const Contact = z.object({
     .string()
     .nonempty("Input cannot be empty")
     .regex(
-      /^!@#$%^&*()-_=+{}|;:'",.<>?`~0123456789/,
+      /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u,
       "Name can't contain numbers or special characters",
     )
     .trim(),

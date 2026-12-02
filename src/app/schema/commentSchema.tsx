@@ -5,7 +5,7 @@ export const Comment = z.object({
     .nonempty("Input cannot be empty")
     .trim()
     .regex(
-      /^[\p{L}\s'-]+$/u,
+      /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u,
       "Name can't contain numbers or special characters",
     ),
   email: z

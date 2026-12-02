@@ -5,7 +5,7 @@ export const Booking = z.object({
     .nonempty("Input cannot be empty")
     .trim()
     .regex(
-      /^!@#$%^&*()-_=+{}|;:'",.<>?`~0123456789/,
+      /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u,
       "Name can't contain numbers or special characters",
     ),
   email: z

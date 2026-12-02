@@ -6,6 +6,7 @@ import { initialBookingForm } from "@/app/schema/bookingSchema";
 // Next
 import { useActionState } from "react";
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
 // Components
 import Button from "../general/Button";
@@ -14,13 +15,20 @@ import TableOverview from "./TableOverview";
 import TableSelect from "./TableSelect";
 
 const BookingForm = ({ events, tables }) => {
+  const searchParams = useSearchParams();
+  const chosenId = searchParams.get("eventId");
+  const chosenEvent = events.find((event) => String(event.id) === chosenId);
+
   // States
 
   const [state, postBookingAction, isPending] = useActionState(postBooking, {
     success: null,
     message: "",
   });
-  const [formFields, setFormFields] = useState(initialBookingForm);
+  const [formFields, setFormFields] = useState({
+    ...initialBookingForm,
+    eventId: chosenEvent ? chosenEvent.id : initialBookingForm.eventId,
+  });
   const [reservations, setReservations] = useState([]);
 
   useEffect(() => {
