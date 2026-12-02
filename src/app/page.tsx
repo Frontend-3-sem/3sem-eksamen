@@ -4,7 +4,7 @@ import Featured from "./components/frontpage/Featured";
 import People from "./components/frontpage/People";
 import Newsletter from "./components/frontpage/Newsletter";
 import GalleryCard from "./components/frontpage/Gallery";
-import AudioPlayer from "./components/frontpage/audio/AudioPlayer";
+import LatestVideo from "./components/frontpage/LatestVideo";
 
 export default function Home() {
   return (
@@ -15,6 +15,7 @@ export default function Home() {
       <Welcome />
       <Featured />
       <GalleryCard />
+      <LatestVideo/>
       <People />
       <Newsletter />
     </>

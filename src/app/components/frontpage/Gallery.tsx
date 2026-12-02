@@ -26,23 +26,28 @@ async function fetchGallery(): Promise<GalleryImg[]> {
 
 async function GalleryCard() {
   const gallery = await fetchGallery();
+  const images = gallery.map((img) => ({
+    src: `${process.env.NEXT_PUBLIC_API_URL}${img.asset.url}`,
+    alt: img.asset.alt,
+    width: img.asset.width,
+    height: img.asset.height,
+    title: img.description,
+    text: img.asset.alt,
+  }));
+
   return (
-    <>
-      <SectionGeneral title="Night Club Gallery">
-        <div className="flex flex-wrap overflow-hidden">
-          {gallery.map((img) => (
-            <GalleryMotion
-              key={img.id}
-              className="h-48 grow basis-1/2 md:h-60 md:basis-1/4"
-              src={`${process.env.NEXT_PUBLIC_API_URL}${img.asset.url}`}
-              alt={img.asset.alt}
-              width={img.asset.width}
-              height={img.asset.height}
-            />
-          ))}
-        </div>
-      </SectionGeneral>
-    </>
+    <SectionGeneral title="Night Club Gallery">
+      <div className="flex flex-wrap overflow-hidden">
+        {gallery.map((img, i) => (
+          <GalleryMotion
+            key={img.id}
+            className="h-48 grow basis-1/2 md:h-60 md:basis-1/4"
+            images={images}
+            index={i}
+          />
+        ))}
+      </div>
+    </SectionGeneral>
   );
 }
 
