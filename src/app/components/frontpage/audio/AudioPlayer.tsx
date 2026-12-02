@@ -9,11 +9,13 @@ import {
   FaCaretLeft,
   FaCaretRight,
   FaVolumeHigh,
+  FaVolumeXmark,
 } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
 import Image from "next/image";
 import SectionGeneral from "../../general/SectionGeneral";
+import * as motion from "motion/react-client";
 
 // Songs
 const songs = [
@@ -143,9 +145,22 @@ const AudioPlayer = () => {
     }
   };
 
+  const handleMute = () => {
+    if (volume > 0) {
+      setVolume(0);
+      audioRef.current.volume = 0;
+    } else {
+      setVolume(1);
+      audioRef.current.volume = 1;
+    }
+  };
+
   const isDisabledLeft = startIndex === 0;
   const isDisabledRight = startIndex >= maxStartIndex;
-
+  const animations = {
+    rest: {},
+    hover: {},
+  };
   return (
     <>
       <SectionGeneral title="Night Club Track" className="bg-background">
@@ -181,27 +196,36 @@ const AudioPlayer = () => {
 
               <div className="flex items-center justify-between gap-4">
                 <button aria-label="Previous song" onClick={handlePreviousSong}>
-                  <FaBackwardFast className="size-4" />
+                  <FaBackwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
                 <button
                   aria-label={isPlaying ? "Pause" : "Play"}
                   onClick={handlePlay}
                 >
                   {isPlaying ? (
-                    <FaRegCirclePause className="size-10" />
+                    <FaRegCirclePause className="size-10 hover:cursor-pointer hover:text-accent1" />
                   ) : (
-                    <FaRegCirclePlay className="size-10" />
+                    <FaRegCirclePlay className="size-10 hover:cursor-pointer hover:text-accent1" />
                   )}
                 </button>
                 <button aria-label="Next song" onClick={handleNextSong}>
-                  <FaForwardFast className="size-4" />
+                  <FaForwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
                 <button aria-label="Shuffle" onClick={handleShuffle}>
-                  <FaShuffle className="size-4" />
+                  <FaShuffle className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
               </div>
               <div className="flex w-1/5 items-center gap-4">
-                <FaVolumeHigh className="size-6" />
+                <button
+                  aria-label={volume > 0 ? "Tirn off music" : "Turn on music"}
+                  onClick={handleMute}
+                >
+                  {volume > 0 ? (
+                    <FaVolumeHigh className="size-6 hover:cursor-pointer hover:text-accent1" />
+                  ) : (
+                    <FaVolumeXmark className="size-6 hover:cursor-pointer hover:text-accent1" />
+                  )}
+                </button>
                 <Slider
                   onValueChange={handleVolume}
                   value={[volume]}
@@ -228,22 +252,67 @@ const AudioPlayer = () => {
               .slice(startIndex, startIndex + VISIBLE_SONGS)
               .map((song, index) => {
                 return (
-                  <button
+                  <motion.div
                     key={song.title}
                     aria-label={`${song.title} song cover`}
-                    onClick={() => handleImageClick(index + startIndex)}
-                    className="w-1/5"
+                    className="w-1/5 stackcontainer overflow-hidden relative"
+                    variants={animations}
+                    initial="rest"
+                    animate="rest"
+                    whileHover="hover"
+                    transition={{
+                      duration: 0.4,
+                    }}
                   >
                     <Image
                       width={200}
                       height={200}
                       src={song.image}
                       alt=""
-                      className="w-full h-auto"
+                      className="w-full h-auto stackitem opacity-75"
                     />
-                  </button>
+
+                    <motion.button
+                      onClick={() => handleImageClick(index + startIndex)}
+                      className=" flex justify-center stackitem cursor-pointer"
+                      variants={{
+                        rest: { y: "-20%" },
+                        hover: { y: "45%" },
+                      }}
+                      transition={{ duration: 0.4 }}
+                    >
+                      <FaRegCirclePlay className="absolute size-10 text-accent1 hover:text-text" />
+                    </motion.button>
+
+                    <motion.div
+                      className="stackitem w-full absolute bottom-0 left-0 origin-bottom h-fit p-6 pb-10 bg-background"
+                      variants={{
+                        rest: { y: "100%" },
+                        hover: { y: 0 },
+                      }}
+                      transition={{ duration: 0.4 }}
+                    >
+                      <p>{song.title}</p>
+                    </motion.div>
+                    <motion.span
+                      className="absolute left-0 top-0 [clip-path:polygon(0%_0%,100%_0%,0%_100%)] bg-accent1 h-16 aspect-square"
+                      variants={{
+                        rest: { y: "-100%" },
+                        hover: { y: 0 },
+                      }}
+                      transition={{ duration: 0.4 }}
+                    ></motion.span>
+                    <motion.span
+                      className="absolute right-0 bottom-5 [clip-path:polygon(0%_100%,100%_0%,100%_100%)] bg-accent1 h-16 aspect-square origin-bottom"
+                      variants={{
+                        rest: { y: "130%" },
+                        hover: { y: "40%" },
+                      }}
+                      transition={{ duration: 0.4 }}
+                    ></motion.span>
+                  </motion.div>
                 );
-              })}{" "}
+              })}
           </div>
           <button
             aria-label="Song carousel right"

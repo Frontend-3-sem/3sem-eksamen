@@ -10,6 +10,8 @@ const TableOverview = ({
   selectedTable,
   reservations,
   tables,
+  locked,
+  onLockedClick,
 }) => {
   return (
     <>
@@ -27,6 +29,8 @@ const TableOverview = ({
               className=""
               onTableSelect={onTableSelect}
               isSelected={selectedTable === table.tableId}
+              locked={locked}
+              onLockedClick={onLockedClick}
             />
           );
         })}

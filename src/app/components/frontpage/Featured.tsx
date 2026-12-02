@@ -27,6 +27,7 @@ const FetchFeatured = async ({}) => {
         {isFeatured.map((event) => (
           <FeaturedCard
             key={event.id}
+            id={event.id}
             w={event.asset.width}
             h={event.asset.height}
             src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`}
