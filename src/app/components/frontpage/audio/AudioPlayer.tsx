@@ -8,43 +8,44 @@ import {
   FaShuffle,
   FaCaretLeft,
   FaCaretRight,
+  FaVolumeHigh,
 } from "react-icons/fa6";
 import formatPlayTime from "@/app/utils/formatPlayTime";
 import { Slider } from "@/components/ui/slider";
 import Image from "next/image";
-import { button } from "motion/react-client";
+import SectionGeneral from "../../general/SectionGeneral";
 
 // Songs
 const songs = [
   {
     title: "Euphoria",
     audio: "/assets/media/euphoria.mp3",
-    image: "/assets/content-img/track1.jpg",
+    image: "/assets/content-img/cover1.jpg",
   },
   {
     title: "Black Box Funky",
     audio: "/assets/media/black-box-funky.mp3",
-    image: "/assets/content-img/track2.jpg",
+    image: "/assets/content-img/cover2.jpg",
   },
   {
     title: "Fashion Red Tape",
     audio: "/assets/media/fashion-red-tape.mp3",
-    image: "/assets/content-img/track5.jpg",
+    image: "/assets/content-img/cover5.jpg",
   },
   {
     title: "Club Music",
     audio: "/assets/media/sub_clair-club-music-624240.mp3",
-    image: "/assets/content-img/track4.jpg",
+    image: "/assets/content-img/cover4.jpg",
   },
   {
     title: "Club Party Dance Music",
     audio: "/assets/media/monume-club-party-dance-music-629788.mp3",
-    image: "/assets/content-img/track6.jpg",
+    image: "/assets/content-img/cover6.jpg",
   },
   {
     title: "Speed Garage",
     audio: "/assets/media/alex-morgan-speed-garage-601092.mp3",
-    image: "/assets/content-img/track7.jpg",
+    image: "/assets/content-img/cover7.jpg",
   },
 ];
 const VISIBLE_SONGS = 5;
@@ -147,77 +148,114 @@ const AudioPlayer = () => {
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        onTimeUpdate={handleTimeChange}
-        onLoadedMetadata={handleSongDuration}
-        onEnded={handleEnd}
-        src={songs[activeSong].audio}
-      ></audio>
-      <Image
-        width={200}
-        height={200}
-        src={songs[activeSong].image}
-        alt={`${songs[activeSong].title} song cover`}
-      />
-      <p>{songs[activeSong].title}</p>
-      <button aria-label={isPlaying ? "Pause" : "Play"} onClick={handlePlay}>
-        {isPlaying ? <FaRegCirclePause /> : <FaRegCirclePlay />}
-      </button>
-      <p>
-        {formatPlayTime(playedTime)} / {formatPlayTime(songDuration)}
-      </p>
-      <Slider
-        onValueChange={handleSeek}
-        value={[playedTime]}
-        max={songDuration}
-      />
-      <Slider
-        onValueChange={handleVolume}
-        value={[volume]}
-        max={1}
-        step={0.1}
-      />
-      <button aria-label="Previous song" onClick={handlePreviousSong}>
-        <FaBackwardFast />
-      </button>
-      <button aria-label="Next song" onClick={handleNextSong}>
-        <FaForwardFast />
-      </button>
-      <button aria-label="Shuffle" onClick={handleShuffle}>
-        <FaShuffle />
-      </button>
-      {songs
-        .slice(startIndex, startIndex + VISIBLE_SONGS)
-        .map((song, index) => {
-          return (
-            <button
-              key={song.title}
-              aria-label={`${song.title} song cover`}
-              onClick={() => handleImageClick(index + startIndex)}
-            >
-              <Image width={200} height={200} src={song.image} alt="" />
-            </button>
-          );
-        })}
-      <button
-        aria-label="Song carousel left"
-        onClick={handleCarouselLeft}
-        disabled={isDisabledLeft}
-      >
-        <FaCaretLeft
-          className={`border-solid border-2 border-text size-10 p-2 ${isDisabledLeft ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
-        />
-      </button>
-      <button
-        aria-label="Song carousel right"
-        onClick={handleCarouselRight}
-        disabled={isDisabledRight}
-      >
-        <FaCaretRight
-          className={`border-solid border-2 border-text size-10 p-2 ${isDisabledRight ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
-        />
-      </button>
+      <SectionGeneral title="Night Club Track" className="bg-background">
+        <audio
+          ref={audioRef}
+          onTimeUpdate={handleTimeChange}
+          onLoadedMetadata={handleSongDuration}
+          onEnded={handleEnd}
+          src={songs[activeSong].audio}
+        ></audio>
+        <div className="flex w-full">
+          <Image
+            width={200}
+            height={200}
+            src={songs[activeSong].image}
+            alt={`${songs[activeSong].title} song cover`}
+            className="w-1/4 h-auto"
+          />
+          <div className="w-full px-8 flex flex-col justify-center">
+            <h3>{songs[activeSong].title}</h3>
+            <Slider
+              onValueChange={handleSeek}
+              value={[playedTime]}
+              max={songDuration}
+              className="w-full mt-16"
+            />
+            <div className="flex justify-between items-center mt-8">
+              <div className="flex w-fit items-center">
+                <p>{formatPlayTime(playedTime)}</p>
+                <span className="mt-0 px-1">/</span>
+                <p>{formatPlayTime(songDuration)}</p>
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <button aria-label="Previous song" onClick={handlePreviousSong}>
+                  <FaBackwardFast className="size-4" />
+                </button>
+                <button
+                  aria-label={isPlaying ? "Pause" : "Play"}
+                  onClick={handlePlay}
+                >
+                  {isPlaying ? (
+                    <FaRegCirclePause className="size-10" />
+                  ) : (
+                    <FaRegCirclePlay className="size-10" />
+                  )}
+                </button>
+                <button aria-label="Next song" onClick={handleNextSong}>
+                  <FaForwardFast className="size-4" />
+                </button>
+                <button aria-label="Shuffle" onClick={handleShuffle}>
+                  <FaShuffle className="size-4" />
+                </button>
+              </div>
+              <div className="flex w-1/5 items-center gap-4">
+                <FaVolumeHigh className="size-6" />
+                <Slider
+                  onValueChange={handleVolume}
+                  value={[volume]}
+                  max={1}
+                  step={0.1}
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="flex w-full justify-between gap-4 mt-0">
+          <button
+            aria-label="Song carousel left"
+            onClick={handleCarouselLeft}
+            disabled={isDisabledLeft}
+          >
+            <FaCaretLeft
+              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledLeft ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+            />
+          </button>
+          <div className="flex w-full">
+            {songs
+              .slice(startIndex, startIndex + VISIBLE_SONGS)
+              .map((song, index) => {
+                return (
+                  <button
+                    key={song.title}
+                    aria-label={`${song.title} song cover`}
+                    onClick={() => handleImageClick(index + startIndex)}
+                    className="w-1/5"
+                  >
+                    <Image
+                      width={200}
+                      height={200}
+                      src={song.image}
+                      alt=""
+                      className="w-full h-auto"
+                    />
+                  </button>
+                );
+              })}{" "}
+          </div>
+          <button
+            aria-label="Song carousel right"
+            onClick={handleCarouselRight}
+            disabled={isDisabledRight}
+          >
+            <FaCaretRight
+              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledRight ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
+            />
+          </button>
+        </div>
+      </SectionGeneral>
     </>
   );
 };
