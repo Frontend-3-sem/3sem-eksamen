@@ -19,6 +19,7 @@ const FeaturedCard = ({
   open,
   excerpt,
   location,
+  id,
 }) => {
   const animations = {
     rest: {},
@@ -59,7 +60,7 @@ const FeaturedCard = ({
             }}
             transition={{ duration: 0.4 }}
           >
-            <Link href={`/booking`} className="block">
+            <Link href={`/booking?eventId=${id}`} className="block">
               <Button type="" variant="gradient" className="absolute">
                 Book now
               </Button>
