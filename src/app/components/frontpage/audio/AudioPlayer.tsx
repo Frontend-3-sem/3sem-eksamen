@@ -148,8 +148,10 @@ const AudioPlayer = () => {
   const handleMute = () => {
     if (volume > 0) {
       setVolume(0);
+      audioRef.current.volume = 0;
     } else {
       setVolume(1);
+      audioRef.current.volume = 1;
     }
   };
 
