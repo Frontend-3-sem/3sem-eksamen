@@ -52,11 +52,11 @@ function GalleryMotion({ images, index, className = "" }: Props) {
       >
         <motion.div
           className="h-full"
-          initial={{ x: -100, opacity: 0 }}
+          initial={{ x: -120, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{
             ease: "easeOut",
-            duration: 0.5,
+            duration: 0.8,
           }}
         >
           <Image
@@ -70,7 +70,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
         <motion.span
           className="cursor-pointer absolute inset-0 border-accent1 border-y-2 z-10"
           variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0 }}
         >
           <Corners />
         </motion.span>

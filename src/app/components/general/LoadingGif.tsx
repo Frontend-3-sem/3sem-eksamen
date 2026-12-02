@@ -1,0 +1,36 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
+
+export default function Loader({ children }: { children: React.ReactNode }) {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            <img src="/assets/loader/madbars.gif" alt="Loading..." />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className={isLoading ? "invisible" : "visible"}>{children}</div>
+    </>
+  );
+}

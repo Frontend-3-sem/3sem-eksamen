@@ -5,53 +5,75 @@ import Button from "../general/Button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { motion, MotionConfig } from "motion/react";
 
-const heroImages = [
+const heroSwitcher = [
   { url: "/assets/bg/header_bg_1.jpg", alt: "header 1" },
   { url: "/assets/bg/header_bg_2.jpg", alt: "header 2" },
 ];
 
 function Hero() {
-  const [heroImage, setHeroImage] = useState(0);
+  const [heroImage, setHeroImage] = useState<number | null>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroImage((prevImg) => (prevImg + 1) % heroImages.length);
-    }, 10000);
-
-    return () => clearInterval(interval);
+    setHeroImage(Math.floor(Math.random() * heroSwitcher.length));
   }, []);
 
   return (
-    <>
-      <div className="flex relative justify-center h-[80vh] overflow-hidden items-center bg-background">
-        <div className="absolute">
-          <Image
-            key={heroImages[heroImage].url}
-            src={heroImages[heroImage].url}
-            alt={heroImages[heroImage].alt}
-            width={1920}
-            height={920}
-          />
-        </div>
-        <div className="absolute inset-0 bg-background/60"></div>
+    <MotionConfig reducedMotion="user">
+      <section className="flex relative justify-center h-[80vh] overflow-hidden items-center bg-background">
+        <motion.div
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 2.5, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {heroImage !== null && (
+            <Image
+              key={heroSwitcher[heroImage].url}
+              src={heroSwitcher[heroImage].url}
+              alt={heroSwitcher[heroImage].alt}
+              width={1920}
+              height={920}
+              sizes="100vw"
+              className="object-cover object-center w-full h-full"
+              loading="eager"
+            />
+          )}
+        </motion.div>
+        <motion.div
+          className="absolute inset-0 bg-background/70"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 2.5,
+            delay: 1,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        />
         <div className="relative z-10 flex flex-col items-center">
           <LogoXL />
-          <div className="flex mt-5 gap-5">
-            <Link href="events">
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 2.8 }}
+            className="flex mt-8 gap-5"
+          >
+            <Link href="/events">
               <Button variant="secondary" type="" className="">
                 View Events
               </Button>
             </Link>
-            <Link href="booking">
+            <Link href="/booking">
               <Button variant="gradient" type="" className="">
                 Book table
               </Button>
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </div>
-    </>
+      </section>
+    </MotionConfig>
   );
 }
 
