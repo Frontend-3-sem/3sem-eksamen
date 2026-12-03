@@ -4,7 +4,7 @@ import formatTime from "@/app/utils/formatTime";
 
 // Next
 import Link from "next/link";
-import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
+import { Suspense } from "react";
 
 // Components
 import EventCard from "./EventCard";
@@ -13,7 +13,9 @@ import ArrowButton from "../general/ArrowButton";
 export default async function AllEvents({ page }) {
   return (
     <>
-      <FetchEvents page={page} />
+      <Suspense key={page} fallback={<p>Loading events...</p>}>
+        <FetchEvents page={page} />
+      </Suspense>
     </>
   );
 }

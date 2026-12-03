@@ -2,6 +2,7 @@ import SectionGeneral from "../general/SectionGeneral";
 import FeaturedCard from "./FeaturedCard";
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
+import { Suspense } from "react";
 const Featured = () => {
   return (
     <>
@@ -9,7 +10,9 @@ const Featured = () => {
         className="bg-background bg-[url(/assets/bg/slider_bg_overlay.png)] bg-cover"
         title="Featured Events"
       >
-        <FetchFeatured />
+        <Suspense fallback={<p>Loading featured events...</p>}>
+          <FetchFeatured />
+        </Suspense>
       </SectionGeneral>
     </>
   );
@@ -23,7 +26,7 @@ const FetchFeatured = async ({}) => {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-6">
         {isFeatured.map((event) => (
           <FeaturedCard
             key={event.id}

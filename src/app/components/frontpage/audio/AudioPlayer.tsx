@@ -55,6 +55,7 @@ const VISIBLE_SONGS = 5;
 const maxStartIndex = songs.length - VISIBLE_SONGS;
 
 const AudioPlayer = () => {
+  // AI brugt som sparringspartner og tutor i udvikling og forståelse af musikafspiller
   // useRef & useEffect
   const audioRef = useRef<HTMLAudioElement>(null);
   useEffect(() => {
@@ -178,10 +179,12 @@ const AudioPlayer = () => {
             height={200}
             src={songs[activeSong].image}
             alt={`${songs[activeSong].title} song cover`}
-            className="w-1/4 h-auto"
+            className="w-1/4 h-auto hidden md:block"
           />
           <div className="w-full px-8 flex flex-col justify-center">
-            <h3>{songs[activeSong].title}</h3>
+            <h3 className="self-center md:self-start">
+              {songs[activeSong].title}
+            </h3>
             <Slider
               onValueChange={handleSeek}
               value={[playedTime]}
@@ -209,9 +212,9 @@ const AudioPlayer = () => {
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                 >
                   {isPlaying ? (
-                    <FaRegCirclePause className="size-10 hover:cursor-pointer hover:text-accent1" />
+                    <FaRegCirclePause className="size-6 md:size-10 hover:cursor-pointer hover:text-accent1" />
                   ) : (
-                    <FaRegCirclePlay className="size-10 hover:cursor-pointer hover:text-accent1" />
+                    <FaRegCirclePlay className="size-6 md:size-10 hover:cursor-pointer hover:text-accent1" />
                   )}
                 </button>
                 <button
@@ -252,12 +255,12 @@ const AudioPlayer = () => {
             </div>
           </div>
         </div>
-        <div className="flex w-full justify-between gap-4 mt-0">
+        <div className="flex flex-col md:flex-row w-full justify-between gap-4 mt-0">
           <ArrowButton
             onClick={handleCarouselLeft}
             disabled={isDisabledLeft}
             variant="left"
-            className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+            className={`hidden md:inline-block ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
           />
 
           <div className="flex w-full">
@@ -290,7 +293,7 @@ const AudioPlayer = () => {
                       onClick={() => handleImageClick(index + startIndex)}
                       className=" flex justify-center stackitem cursor-pointer"
                       variants={{
-                        rest: { y: "-20%" },
+                        rest: { y: "-50%" },
                         hover: { y: "35%" },
                       }}
                       transition={{ duration: 0.4 }}
@@ -328,13 +331,20 @@ const AudioPlayer = () => {
                 );
               })}
           </div>
-
-          <ArrowButton
-            onClick={handleCarouselRight}
-            disabled={isDisabledRight}
-            variant="right"
-            className={`${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
-          />
+          <div className="flex gap-6 justify-center md:gap-0">
+            <ArrowButton
+              onClick={handleCarouselLeft}
+              disabled={isDisabledLeft}
+              variant="left"
+              className={`md:hidden ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+            />
+            <ArrowButton
+              onClick={handleCarouselRight}
+              disabled={isDisabledRight}
+              variant="right"
+              className={`${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+            />{" "}
+          </div>
         </div>
       </SectionGeneral>
     </>

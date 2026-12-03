@@ -27,7 +27,7 @@ const ContactForm = () => {
     <>
       <section className="page-grid py-12 lg:py-16">
         <form
-          className="mx-auto flex flex-col gap-4 w-1/2"
+          className="mx-auto flex flex-col gap-4 w-4/5 md:w-3/5 lg:w-1/2"
           action={postContactAction}
         >
           <input

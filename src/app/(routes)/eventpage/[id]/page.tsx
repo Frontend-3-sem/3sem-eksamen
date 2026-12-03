@@ -49,7 +49,7 @@ async function EventContent({ id }: { id: string }) {
     <>
       <Header />
       <PageHeader title={event.title} />
-      <div className="mx-auto max-w-5xl">
+      <div className="page-grid py-12 lg:py-24">
         <Image
           width={event.asset.width}
           height={event.asset.height}
@@ -66,7 +66,7 @@ async function EventContent({ id }: { id: string }) {
             </div>
           ))}
         </div>
-        <h3 className="mt-10">{event.category}</h3>
+        <h3 className="mt-10 mb-4">{event.category}</h3>
         <h3>{event.lineup.join(" - ")}</h3>
 
         <EventId
@@ -83,18 +83,19 @@ async function EventContent({ id }: { id: string }) {
           <h3 className="font-extrabold">
             {comments.length} {comments.length === 1 ? "comment" : "comments"}
           </h3>
-
-          {comments.map((comment) => (
-            <Comment
-              key={comment.id}
-              id={comment.id}
-              eventId={event.id}
-              name={comment.name}
-              date={formatYear(comment.date)}
-              content={comment.content}
-            />
-          ))}
-          <h2 className="pt-16 pb-8">Leave a comment</h2>
+          <div className="flex flex-col divide-y divide-subtle max-w-3xl">
+            {comments.map((comment) => (
+              <Comment
+                key={comment.id}
+                id={comment.id}
+                eventId={event.id}
+                name={comment.name}
+                date={formatYear(comment.date)}
+                content={comment.content}
+              />
+            ))}
+          </div>
+          <h2 className="pb-8">Leave a comment</h2>
           <CommentForm eventId={event.id} />
         </section>
       </div>

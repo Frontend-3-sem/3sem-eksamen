@@ -20,14 +20,14 @@ const Footer = () => {
         <div className="text-center md:text-left">
           <Logo />
           <div className="mt-16 mb-12">
-            <h3 className="text-accent1">Location</h3>
-            <p>Kompagnistræde 278</p>
-            <p>1265 Købehavn K</p>
+            <h3 className=" text-accent1">Location</h3>
+            <p className="mt-6">Kompagnistræde 278</p>
+            <p className="mt-4">1265 Købehavn K</p>
           </div>
           <div>
             <h3 className="text-accent1">Opening hours</h3>
-            <p>WED - THU 10:30 PMTO 3 AM</p>
-            <p>SAT - SUN: 11 PM TO 5 AM</p>
+            <p className="mt-6">WED - THU 10:30 PMTO 3 AM</p>
+            <p className="mt-4">SAT - SUN: 11 PM TO 5 AM</p>
           </div>
         </div>
         <div className="hidden md:grid lg:grid-cols-2 lg:gap-6">
