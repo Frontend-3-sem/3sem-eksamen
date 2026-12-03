@@ -84,20 +84,22 @@ const BookingForm = ({ events, tables }) => {
   }
   return (
     <>
-      <TableOverview
-        onTableSelect={handleTableSelect}
-        selectedTable={formFields.table}
-        reservations={reservations}
-        tables={tables}
-        locked={!formFields.eventId}
-        onLockedClick={handleLockedClick}
-      />
+      <section className="page-grid py-12 lg:py-16">
+        <TableOverview
+          onTableSelect={handleTableSelect}
+          selectedTable={formFields.table}
+          reservations={reservations}
+          tables={tables}
+          locked={!formFields.eventId}
+          onLockedClick={handleLockedClick}
+        />
+      </section>
 
-      <section className="flex flex-col items-center pb-16">
+      <section className="page-grid py-12 lg:py-16">
         <h1 id="bookingh1" className="py-16 w-2/3">
           Book a Table
         </h1>
-        <form className="w-2/3" action={postBookingAction}>
+        <form className="w-full" action={postBookingAction}>
           <div className="grid grid-cols-2 w-full gap-3">
             <div>
               <input
