@@ -18,14 +18,22 @@ type GalleryImg = {
 };
 
 async function fetchGallery(): Promise<GalleryImg[]> {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/gallery`);
-  if (!response.ok) return [];
-  const img: GalleryImg[] = await response.json();
-  return img.slice(0, 7);
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/gallery`);
+
+    if (!response.ok) return [];
+
+    const img: GalleryImg[] = await response.json();
+    return img.slice(0, 7);
+  } catch (error) {
+    console.error("Could not fetch gallery:", error);
+    return [];
+  }
 }
 
 async function GalleryCard() {
   const gallery = await fetchGallery();
+
   const images = gallery.map((img) => ({
     src: `${process.env.NEXT_PUBLIC_API_URL}${img.asset.url}`,
     alt: img.asset.alt,
@@ -37,11 +45,11 @@ async function GalleryCard() {
 
   return (
     <SectionGeneral title="Night Club Gallery">
-      <div className="flex flex-wrap overflow-hidden">
+      <div className="flex w-full flex-wrap overflow-hidden">
         {gallery.map((img, i) => (
           <GalleryMotion
             key={img.id}
-            className="h-48 grow basis-1/2 md:h-60 md:basis-1/4"
+            className="relative h-48 grow basis-1/2 md:h-60 md:basis-1/4"
             images={images}
             index={i}
           />

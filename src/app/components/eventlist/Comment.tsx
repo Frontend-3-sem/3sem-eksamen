@@ -13,6 +13,7 @@ const Comment = ({ id, eventId, name, date, content }) => {
         <input type="hidden" name="eventId" value={eventId} />
         <button
           type="submit"
+          aria-label={`Delete comment by ${name}`}
           className="text-text hover:text-accent1 cursor-pointer"
         >
           X

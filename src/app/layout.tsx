@@ -6,9 +6,9 @@ import type { Metadata } from "next";
 import { Ubuntu, Inter } from "next/font/google";
 
 // Components
-import Header from "../app/components/general/Header";
 import Footer from "../app/components/general/Footer";
 import { cn } from "@/lib/utils";
+import Loader from "./components/general/LoadingGif";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -36,9 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-1vh min-h-full bg-[url(/assets/bg/pattern_bg.jpg)]">
-        <Header />
-        <main className="">{children}</main>
-        <Footer />
+        <Loader>
+          <main className="">{children}</main>
+          <Footer />
+        </Loader>
       </body>
     </html>
   );

@@ -6,6 +6,9 @@ import formatYear from "@/app/utils/formatYear";
 import formatTime from "@/app/utils/formatTime";
 import Comment from "@/app/components/eventlist/Comment";
 import CommentForm from "@/app/components/eventlist/CommentForm";
+import { Suspense } from "react";
+import SkeletonEvent from "@/components/ui/skeletonEvent";
+import Header from "@/app/components/general/Header";
 
 async function fetchEvent(id: string) {
   const response = await fetch(
@@ -30,11 +33,21 @@ export default async function EventPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+
+  return (
+    <Suspense fallback={<SkeletonEvent />}>
+      <EventContent id={id} />
+    </Suspense>
+  );
+}
+
+async function EventContent({ id }: { id: string }) {
   const event = await fetchEvent(id);
   const comments = await fetchComments(id);
 
   return (
     <>
+      <Header />
       <PageHeader title={event.title} />
       <div className="mx-auto max-w-5xl">
         <Image
@@ -45,8 +58,17 @@ export default async function EventPage({
           alt={event.asset.alt}
           className="w-full aspect-21/8 object-top object-cover"
         />
+        <div className="mt-10">
+          {event.schedule.map((item) => (
+            <div key={item.time} className="flex gap-4">
+              <span className="font-semibold">{item.time}</span>
+              <span className="text-subtle-text">{item.label}</span>
+            </div>
+          ))}
+        </div>
         <h3 className="mt-10">{event.category}</h3>
         <h3>{event.lineup.join(" - ")}</h3>
+
         <EventId
           id={event.id}
           ageLimit={event.ageLimit}
