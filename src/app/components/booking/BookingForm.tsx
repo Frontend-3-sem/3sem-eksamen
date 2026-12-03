@@ -13,6 +13,11 @@ import { useRouter } from "next/navigation";
 import Button from "../general/Button";
 import EventSelect from "./EventSelect";
 import TableOverview from "./TableOverview";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const BookingForm = ({ events, tables, reservations }) => {
   const router = useRouter();
@@ -120,22 +125,32 @@ const BookingForm = ({ events, tables, reservations }) => {
                 </p>
               )}
             </div>
-            <div>
-              <input
-                type="number"
-                name="table"
-                placeholder="Table number"
-                onChange={handleChange}
-                value={formFields.table}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
-                readOnly
-              />
-              {state.fieldErrors?.table?.[0] && (
-                <p className="mt-2 text-accent1">
-                  {state.fieldErrors.table[0]}
+            <Tooltip>
+              <TooltipTrigger>
+                <div>
+                  <input
+                    type="number"
+                    name="table"
+                    placeholder="Table number"
+                    onChange={handleChange}
+                    value={formFields.table}
+                    className="p-4 w-full border border-text focus:outline-0 focus:border-accent1 hover:cursor-not-allowed"
+                    readOnly
+                  />
+
+                  {state.fieldErrors?.table?.[0] && (
+                    <p className="mt-2 text-accent1">
+                      {state.fieldErrors.table[0]}
+                    </p>
+                  )}
+                </div>
+              </TooltipTrigger>
+              <TooltipContent align="start">
+                <p className="text-background px-2 py-1">
+                  Please choose a table above
                 </p>
-              )}
-            </div>
+              </TooltipContent>
+            </Tooltip>
             <div>
               <input
                 type="number"

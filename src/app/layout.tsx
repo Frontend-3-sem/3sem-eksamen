@@ -1,4 +1,5 @@
 // Utils
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 // Next
@@ -36,10 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-1vh min-h-full bg-[url(/assets/bg/pattern_bg.jpg)]">
-        <Loader>
-          <main className="">{children}</main>
-          <Footer />
-        </Loader>
+        <TooltipProvider>
+          <Loader>
+            <main className="">{children}</main>
+            <Footer />
+          </Loader>
+        </TooltipProvider>
       </body>
     </html>
   );
