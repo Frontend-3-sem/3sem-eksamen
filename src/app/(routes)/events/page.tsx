@@ -14,7 +14,7 @@ export default async function EventList({ searchParams }) {
     <>
       <Header />
       <PageHeader title="Events" />
-      <section>
+      <section className="page-grid py-12 lg:py-16">
         <AllEvents page={currentPage} />
       </section>
     </>
