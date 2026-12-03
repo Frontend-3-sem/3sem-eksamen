@@ -8,7 +8,7 @@ import { linearGradient } from "motion/react-client";
 
 const Button = ({ className, type, children, variant = "primary" }) => {
   const baseStyles =
-    "font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
+    "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
 
   const shine =
     "relative before:absolute before:-inset-[2px] before:border-2 before:border-text before:mask-(--corner-shine)";
@@ -45,6 +45,7 @@ const Button = ({ className, type, children, variant = "primary" }) => {
       initial="rest"
       animate="rest"
       whileHover="hover"
+      whileFocus="hover"
       transition={{
         duration: 0.4,
       }}

@@ -57,10 +57,11 @@ function GalleryMotion({ images, index, className = "" }: Props) {
 
   return (
     <>
-      <motion.section
-        className={` group relative overflow-hidden ${className}`}
+      <motion.button
+        className={`focus:outline-0 group relative overflow-hidden ${className}`}
         initial="rest"
         whileHover="hover"
+        whileFocus="hover"
         onClick={open}
       >
         <motion.div
@@ -88,7 +89,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
         >
           <Corners />
         </motion.span>
-      </motion.section>
+      </motion.button>
 
       <dialog
         ref={dialogRef}

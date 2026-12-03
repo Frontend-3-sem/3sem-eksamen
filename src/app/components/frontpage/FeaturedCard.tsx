@@ -5,6 +5,7 @@
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import Link from "next/link";
+import { useState } from "react";
 
 // Components
 import Button from "../general/Button";
@@ -25,17 +26,22 @@ const FeaturedCard = ({
     rest: {},
     hover: {},
   };
+  const [isFocused, setIsFocused] = useState(false);
   return (
     <>
       <motion.article
         variants={animations}
         initial="rest"
-        animate="rest"
+        animate={isFocused ? "hover" : "rest"}
         whileHover="hover"
-        transition={{
-          duration: 0.4,
+        onFocus={() => setIsFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            setIsFocused(false);
+          }
         }}
-        className="stackcontainer w-full overflow-hidden"
+        transition={{ duration: 0.4 }}
+        className="stackcontainer w-full overflow-clip"
       >
         <Image
           width={w}

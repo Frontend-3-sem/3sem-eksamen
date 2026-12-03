@@ -11,7 +11,7 @@ const ArrowButton = ({
     left: {
       icon: (
         <FaCaretLeft
-          className={`border-solid border-2 border-text size-10 p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
+          className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text size-10 p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
         />
       ),
       label: "Previous",
@@ -19,7 +19,7 @@ const ArrowButton = ({
     right: {
       icon: (
         <FaCaretRight
-          className={`border-solid border-2 border-text size-10 p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
+          className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text size-10 p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
         />
       ),
       label: "Next",
@@ -28,7 +28,12 @@ const ArrowButton = ({
   const dir = variants[variant];
   return (
     <>
-      <button disabled={disabled} onClick={onClick} aria-label={dir.label}>
+      <button
+        className="focus:outline-0 group"
+        disabled={disabled}
+        onClick={onClick}
+        aria-label={dir.label}
+      >
         {dir.icon}
       </button>
     </>
