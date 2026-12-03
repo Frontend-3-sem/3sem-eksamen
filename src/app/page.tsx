@@ -6,6 +6,7 @@ import Newsletter from "./components/frontpage/Newsletter";
 import GalleryCard from "./components/frontpage/Gallery";
 import LatestVideo from "./components/frontpage/LatestVideo";
 import Header from "./components/general/Header";
+import AudioPlayer from "./components/frontpage/audio/AudioPlayer";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Welcome />
       <Featured />
       <GalleryCard />
+      <AudioPlayer />
       <LatestVideo />
       <People />
       <Newsletter />
