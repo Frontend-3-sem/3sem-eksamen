@@ -67,7 +67,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           className="h-full"
           initial={{ x: -120, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
+          // viewport={{ once: true, amount: 0.2 }}
           transition={{
             ease: "easeOut",
             duration: 0.8,
@@ -89,6 +89,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           <Corners />
         </motion.span>
       </motion.section>
+
       <dialog
         ref={dialogRef}
         aria-label="Gallery image viewer"

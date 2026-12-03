@@ -44,7 +44,7 @@ const LogoXL = () => {
             width={500}
             height={500}
             src="/tagline.svg"
-            alt="Nightclub Logo"
+            alt="Tagline"
             loading="eager"
             className={`h-auto mt-3 ${sizes}`}
           />
@@ -54,7 +54,7 @@ const LogoXL = () => {
             src="/assets/bottom_line.png"
             alt="Neon pink line"
             loading="eager"
-            className="h-auto w-70 sm:w-90 md:w-115 lg:w-140 xl:w-170 2xl:w-190 mt-2"
+            className={`h-auto mt-2 ${sizes}`}
           />
         </motion.div>
       </div>

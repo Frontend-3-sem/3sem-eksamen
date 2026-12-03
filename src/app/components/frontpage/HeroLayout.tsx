@@ -21,7 +21,7 @@ function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="flex relative justify-center h-[80vh] overflow-hidden items-center bg-background">
+      <section className="flex relative justify-center h-[80svh] overflow-hidden items-center bg-background">
         <motion.div
           className="absolute inset-0"
           initial={{ opacity: 0 }}
@@ -61,12 +61,12 @@ function Hero() {
             className="flex mt-8 gap-5"
           >
             <Link href="/events">
-              <Button variant="secondary" type="" className="">
+              <Button variant="secondary" type="button" className="">
                 View Events
               </Button>
             </Link>
             <Link href="/booking">
-              <Button variant="gradient" type="" className="">
+              <Button variant="gradient" type="button" className="">
                 Book table
               </Button>
             </Link>

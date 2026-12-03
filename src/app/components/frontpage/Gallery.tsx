@@ -45,11 +45,11 @@ async function GalleryCard() {
 
   return (
     <SectionGeneral title="Night Club Gallery">
-      <div className="flex flex-wrap overflow-hidden">
+      <div className="flex w-full flex-wrap overflow-hidden">
         {gallery.map((img, i) => (
           <GalleryMotion
             key={img.id}
-            className="h-48 grow basis-1/2 md:h-60 md:basis-1/4"
+            className="relative h-48 grow basis-1/2 md:h-60 md:basis-1/4"
             images={images}
             index={i}
           />
