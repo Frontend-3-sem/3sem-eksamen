@@ -37,7 +37,7 @@ const Newsletter = () => {
           </p>
           <form className="pt-16 " action={postNewslettersAction}>
             <div className="md:flex gap-8">
-              <div className="border-b-2 h-12 flex items-center min-w-sm mb-10">
+              <div className="border-b-2 h-12 flex items-center min-w-sm mb-10 md:mb-0">
                 <input
                   type="email"
                   name="email"

@@ -9,6 +9,8 @@ import PageHeader from "@/app/components/general/PageHeader";
 import Header from "@/app/components/general/Header";
 
 const Booking = async ({ searchParams }) => {
+  // AI brugt som sparringspartner i udvikling
+
   const { eventId } = await searchParams;
 
   const url = `${process.env.NEXT_PUBLIC_API_URL}/events`;

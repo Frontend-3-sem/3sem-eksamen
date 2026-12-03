@@ -55,6 +55,7 @@ const VISIBLE_SONGS = 5;
 const maxStartIndex = songs.length - VISIBLE_SONGS;
 
 const AudioPlayer = () => {
+  // AI brugt som sparringspartner og tutor i udvikling og forståelse af musikafspiller
   // useRef & useEffect
   const audioRef = useRef<HTMLAudioElement>(null);
   useEffect(() => {
