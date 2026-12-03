@@ -94,7 +94,7 @@ async function EventContent({ id }: { id: string }) {
               content={comment.content}
             />
           ))}
-          <h3 className="mt-20 font-extrabold">Leave a comment</h3>
+          <h2 className="pt-16 pb-8">Leave a comment</h2>
           <CommentForm eventId={event.id} />
         </section>
       </div>

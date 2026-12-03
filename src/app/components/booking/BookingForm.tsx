@@ -96,9 +96,9 @@ const BookingForm = ({ events, tables }) => {
       </section>
 
       <section className="page-grid py-12 lg:py-16">
-        <h1 id="bookingh1" className="py-16 w-2/3">
+        <h2 id="bookingh1" className="pt-16 pb-8 w-2/3">
           Book a Table
-        </h1>
+        </h2>
         <form className="w-full" action={postBookingAction}>
           <div className="grid grid-cols-2 w-full gap-3">
             <div>
