@@ -25,8 +25,6 @@ const BookingForm = ({ events, tables, reservations }) => {
   const chosenId = searchParams.get("eventId");
   const chosenEvent = events.find((event) => String(event.id) === chosenId);
 
-  // States
-
   const [state, postBookingAction, isPending] = useActionState(postBooking, {
     success: null,
     message: "",
@@ -37,14 +35,13 @@ const BookingForm = ({ events, tables, reservations }) => {
   });
 
   const [showEventHint, setShowEventHint] = useState(false);
+  const selectedEvent = events.find((event) => event.id === formFields.eventId);
 
   useEffect(() => {
     if (state.success) setFormFields(initialBookingForm);
   }, [state]);
 
-  const selectedEvent = events.find((event) => event.id === formFields.eventId);
-
-  // Eventhandlers
+  // **************************************************************************************************'
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -90,7 +87,7 @@ const BookingForm = ({ events, tables, reservations }) => {
           onLockedClick={handleLockedClick}
         />
       </section>
-
+      {/* AI hjælp til Aria labels og kobling til fejlmeddelelser */}
       <section className="page-grid py-12 lg:py-16">
         <h2 id="bookingh1" className="pt-16 pb-8 w-2/3">
           Book a Table
@@ -99,6 +96,11 @@ const BookingForm = ({ events, tables, reservations }) => {
           <div className="grid grid-cols-2 w-full gap-3">
             <div>
               <input
+                aria-label="Your name"
+                aria-invalid={!!state.fieldErrors?.name?.[0]}
+                aria-describedby={
+                  state.fieldErrors?.name?.[0] ? "name-error" : undefined
+                }
                 type="text"
                 name="name"
                 placeholder="Your Name"
@@ -107,11 +109,18 @@ const BookingForm = ({ events, tables, reservations }) => {
                 className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.name?.[0] && (
-                <p className="mt-2 text-accent1">{state.fieldErrors.name[0]}</p>
-              )}{" "}
+                <p id="name-error" className="mt-2 text-accent1">
+                  {state.fieldErrors.name[0]}
+                </p>
+              )}
             </div>
             <div>
               <input
+                aria-label="Your Email"
+                aria-invalid={!!state.fieldErrors?.email?.[0]}
+                aria-describedby={
+                  state.fieldErrors?.email?.[0] ? "email-error" : undefined
+                }
                 type="email"
                 name="email"
                 placeholder="Your Email"
@@ -120,7 +129,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.email?.[0] && (
-                <p className="mt-2 text-accent1">
+                <p id="email-error" className="mt-2 text-accent1">
                   {state.fieldErrors.email[0]}
                 </p>
               )}
@@ -129,6 +138,11 @@ const BookingForm = ({ events, tables, reservations }) => {
               <TooltipTrigger>
                 <div>
                   <input
+                    aria-label="Table number"
+                    aria-invalid={!!state.fieldErrors?.table?.[0]}
+                    aria-describedby={
+                      state.fieldErrors?.table?.[0] ? "table-error" : undefined
+                    }
                     type="number"
                     name="table"
                     placeholder="Table number"
@@ -139,7 +153,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                   />
 
                   {state.fieldErrors?.table?.[0] && (
-                    <p className="mt-2 text-accent1">
+                    <p id="table-error" className="mt-2 text-accent1">
                       {state.fieldErrors.table[0]}
                     </p>
                   )}
@@ -153,6 +167,11 @@ const BookingForm = ({ events, tables, reservations }) => {
             </Tooltip>
             <div>
               <input
+                aria-label="Number of guests"
+                aria-invalid={!!state.fieldErrors?.guests?.[0]}
+                aria-describedby={
+                  state.fieldErrors?.guests?.[0] ? "guests-error" : undefined
+                }
                 type="number"
                 name="guests"
                 placeholder="Number of Guests"
@@ -162,7 +181,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.guests?.[0] && (
-                <p className="mt-2 text-accent1">
+                <p id="guests-error" className="mt-2 text-accent1">
                   {state.fieldErrors.guests[0]}
                 </p>
               )}
@@ -186,6 +205,11 @@ const BookingForm = ({ events, tables, reservations }) => {
             </div>
             <div>
               <input
+                aria-label="Your phone number"
+                aria-invalid={!!state.fieldErrors?.phone?.[0]}
+                aria-describedby={
+                  state.fieldErrors?.phone?.[0] ? "phone-error" : undefined
+                }
                 type="tel"
                 name="phone"
                 placeholder="Your Phone Number"
@@ -194,13 +218,18 @@ const BookingForm = ({ events, tables, reservations }) => {
                 className="p-4 w-full border border-text focus:outline-0 hover:border-accent1 focus:border-accent1"
               />
               {state.fieldErrors?.phone?.[0] && (
-                <p className="mt-2 text-accent1">
+                <p id="phone-error" className="mt-2 text-accent1">
                   {state.fieldErrors.phone[0]}
                 </p>
               )}
             </div>
             <div className="col-span-2">
               <textarea
+                aria-label="Your comment"
+                aria-invalid={!!state.fieldErrors?.content?.[0]}
+                aria-describedby={
+                  state.fieldErrors?.content?.[0] ? "content-error" : undefined
+                }
                 name="content"
                 id="content"
                 placeholder="Your Comment"
@@ -209,12 +238,15 @@ const BookingForm = ({ events, tables, reservations }) => {
                 className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1 min-h-50"
               ></textarea>
               {state.fieldErrors?.content?.[0] && (
-                <p className="text-accent1">{state.fieldErrors.content[0]}</p>
+                <p id="content-error" className="text-accent1">
+                  {state.fieldErrors.content[0]}
+                </p>
               )}
             </div>
             <div className="col-span-2 grid grid-cols-2 w-full items-center">
               {state?.message && (
                 <p
+                  role="status"
                   className={`${state.success ? "text-text" : "text-accent1"}`}
                 >
                   {state.message}

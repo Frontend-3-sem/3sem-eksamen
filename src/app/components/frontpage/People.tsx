@@ -1,7 +1,7 @@
 // Utils
 
 // Next
-import Image from "next/image";
+import { Suspense } from "react";
 
 // Components
 import PeopleCard from "./PeopleCard";
@@ -24,7 +24,9 @@ const FetchPeople = async () => {
   return (
     <>
       <section className="footerbg page-grid py-12 lg:py-24">
-        <PeopleCard people={people} />
+        <Suspense fallback={<p>Loading testimonials....</p>}>
+          <PeopleCard people={people} />
+        </Suspense>
       </section>
     </>
   );

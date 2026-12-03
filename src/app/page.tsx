@@ -7,6 +7,7 @@ import GalleryCard from "./components/frontpage/Gallery";
 import LatestVideo from "./components/frontpage/LatestVideo";
 import Header from "./components/general/Header";
 import AudioPlayer from "./components/frontpage/audio/AudioPlayer";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -15,7 +16,9 @@ export default function Home() {
       <Header />
       <Welcome />
       <Featured />
-      <GalleryCard />
+      <Suspense fallback={<p>Loading gallery...</p>}>
+        <GalleryCard />
+      </Suspense>
       <AudioPlayer />
       <LatestVideo />
       <People />

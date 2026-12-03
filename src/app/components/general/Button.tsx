@@ -14,7 +14,7 @@ const Button = ({
   href = "",
 }) => {
   const baseStyles =
-    "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
+    "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit py-3 px-6 h-auto cursor-pointer";
 
   const shine =
     "relative before:absolute before:-inset-[2px] before:border-2 before:border-text before:mask-(--corner-shine)";

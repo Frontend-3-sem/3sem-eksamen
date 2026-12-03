@@ -19,8 +19,8 @@ const EventId = ({
 }) => {
   return (
     <article className="grid">
-      <div className="flex flex-wrap items-center mb-8">
-        <p className="uppercase pr-3 mt-4">{location}</p>
+      <div className="flex flex-wrap items-center mb-8 mt-4">
+        <p className="uppercase pr-3 ">{location}</p>
         <p className="text-accent1 pr-3 ">
           {date} · {time}
         </p>
@@ -33,7 +33,7 @@ const EventId = ({
         <p className="text-subtle-text mb-5 max-w-xl">{description}</p>
         <div className="mt-0 flex flex-col items-start md:items-end gap-5">
           <div className="md:text-right">
-            <h3>{price}</h3>
+            <h3 className="mb-4">{price}</h3>
             <h3>{ageLimit}</h3>
           </div>
 

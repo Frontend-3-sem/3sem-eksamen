@@ -46,6 +46,12 @@
   }
 }
 
+@media (width >= 48rem) {
+  .event:nth-child(even) > :nth-child(2) {
+    order: -1;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-text: var(--text);
@@ -84,14 +90,6 @@
     text-transform: uppercase;
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
-  }
-
-  h3 + * {
-    margin-top: 1.5rem;
-  }
-
-  p + * {
-    margin-top: 1rem;
   }
 
   p {
@@ -138,10 +136,6 @@
       url(../../public/assets/bg/footerbg.jpg);
     height: 100%;
     background-size: cover;
-  }
-
-  .event:nth-child(even) > :nth-child(2) {
-    order: -1;
   }
 
   .reservedTable {
