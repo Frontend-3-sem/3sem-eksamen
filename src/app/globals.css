@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
+  /* Colors */
   --text: oklch(100% 0 0);
   --accent1: oklch(65.3% 0.242 9.3);
   --accent2: oklch(55.9% 0.235 329.1);
   --subtle: oklch(34.1% 0 0);
   --subtle-text: oklch(82% 0 0);
   --form-placeholder: oklch(61.3% 0 0);
+  --background: oklch(14% 0 0);
+
   --gradient: 118deg, var(--accent1) 7.75%, var(--accent2) 98.44%;
   --gradient-line:
     90deg, rgba(217, 217, 217, 0) 0%, #ff2a70 50.94%,
@@ -21,7 +24,26 @@
   --fluid-h2: clamp(1.5rem, 1.142rem + 1.5909vw, 2.375rem);
   --fluid-h3: clamp(1.25rem, 1.1477rem + 0.4545vw, 1.5rem);
   --fluid-p: clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem);
-  --background: oklch(14% 0 0);
+
+  /* Padding */
+  --page-padding: 1.5rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --page-padding: 4rem;
+  }
+}
+@media (width >= 64rem) {
+  :root {
+    --page-padding: 8rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --page-padding: 10rem;
+  }
 }
 
 @theme inline {
@@ -86,9 +108,20 @@
     font-size: var(--fluid-p);
   }
 
-  .trim {
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
+  /* Page grid */
+  .page-grid {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--page-padding), 1fr)
+      [content-start] minmax(0, 90rem)
+      [content-end] minmax(var(--page-padding), 1fr)
+      [full-end];
+  }
+  .page-grid > * {
+    grid-column: content;
+  }
+  .page-grid > .full-bleed {
+    grid-column: full;
   }
 
   /* Specifics */
@@ -128,6 +161,10 @@
     .stackitem {
       grid-area: stack;
     }
+  }
+  .trim {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 }
 

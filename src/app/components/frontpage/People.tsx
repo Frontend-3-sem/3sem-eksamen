@@ -23,7 +23,7 @@ const FetchPeople = async () => {
 
   return (
     <>
-      <section className="footerbg">
+      <section className="footerbg page-grid py-12 lg:py-24">
         <PeopleCard people={people} />
       </section>
     </>

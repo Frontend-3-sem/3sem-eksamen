@@ -26,7 +26,7 @@ const FetchEvents = async ({ page }) => {
 
   return (
     <>
-      <section>
+      <div className="full-bleed">
         {events.map((event) => (
           <EventCard
             key={event.id}
@@ -42,39 +42,39 @@ const FetchEvents = async ({ page }) => {
             description={event.description}
           />
         ))}
-        <div className="flex justify-center gap-6 my-12">
-          {page > 1 && (
-            <Link href={`?page=${page - 1}`}>
-              <FaCaretLeft className="border-solid border-2 border-text size-10 p-2" />
-            </Link>
-          )}
-          <div className="flex justify-center gap-6 items-center">
-            <Link
-              className={` m-0 hover:underline ${page === 1 ? "underline" : ""}`}
-              href={`?page=1`}
-            >
-              1
-            </Link>
-            <Link
-              className={`hover:underline m-0 ${page === 2 ? "underline" : ""}`}
-              href={`?page=2`}
-            >
-              2
-            </Link>
-            <Link
-              className={`hover:underline m-0 ${page === 3 ? "underline" : ""}`}
-              href={`?page=3`}
-            >
-              3
-            </Link>
-          </div>
-          {page < totalPages && (
-            <Link href={`?page=${page + 1}`}>
-              <FaCaretRight className="border-solid border-2 border-text size-10 p-2" />
-            </Link>
-          )}
+      </div>
+      <div className="flex justify-center gap-6 mt-12">
+        {page > 1 && (
+          <Link href={`?page=${page - 1}`}>
+            <FaCaretLeft className="border-solid border-2 border-text size-10 p-2" />
+          </Link>
+        )}
+        <div className="flex justify-center gap-6 items-center">
+          <Link
+            className={` m-0 hover:underline ${page === 1 ? "underline" : ""}`}
+            href={`?page=1`}
+          >
+            1
+          </Link>
+          <Link
+            className={`hover:underline m-0 ${page === 2 ? "underline" : ""}`}
+            href={`?page=2`}
+          >
+            2
+          </Link>
+          <Link
+            className={`hover:underline m-0 ${page === 3 ? "underline" : ""}`}
+            href={`?page=3`}
+          >
+            3
+          </Link>
         </div>
-      </section>
+        {page < totalPages && (
+          <Link href={`?page=${page + 1}`}>
+            <FaCaretRight className="border-solid border-2 border-text size-10 p-2" />
+          </Link>
+        )}
+      </div>
     </>
   );
 };

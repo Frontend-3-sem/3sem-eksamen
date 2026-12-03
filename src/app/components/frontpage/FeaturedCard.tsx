@@ -42,7 +42,7 @@ const FeaturedCard = ({
           height={h}
           src={src}
           alt={alt}
-          className="stackitem"
+          className="stackitem w-full"
         ></Image>
         <motion.div
           className="stackitem w-full h-full relative"

@@ -28,37 +28,41 @@ const Newsletter = () => {
   }
   return (
     <>
-      <section className="flex flex-col items-center py-16 bg-background">
-        <h3>Want the latest night club news</h3>
-        <p>
-          Subscribe to our newsletter and never miss an{" "}
-          <span className="text-accent1">Event</span>
-        </p>
-        <form className="pt-16 " action={postNewslettersAction}>
-          <div className="flex gap-8">
-            <div className="border-b-2 h-12 flex items-center min-w-sm">
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter Your Email"
-                value={formFields.email}
-                onChange={handleClick}
-                className="p-2 w-full focus:p-2"
-              />
+      <section className="page-grid py-12 lg:py-24">
+        <div className="flex flex-col items-center">
+          <h3>Want the latest night club news</h3>
+          <p>
+            Subscribe to our newsletter and never miss an{" "}
+            <span className="text-accent1">Event</span>
+          </p>
+          <form className="pt-16 " action={postNewslettersAction}>
+            <div className="flex gap-8">
+              <div className="border-b-2 h-12 flex items-center min-w-sm">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter Your Email"
+                  value={formFields.email}
+                  onChange={handleClick}
+                  className="p-2 w-full focus:p-2"
+                />
+              </div>
+              <Button type="submit" className="">
+                {isPending ? "Subscribing" : "Subscribe"}
+              </Button>
             </div>
-            <Button type="submit" className="">
-              {isPending ? "Subscribing" : "Subscribe"}
-            </Button>
-          </div>
-          {state.fieldErrors?.email?.[0] && <p>{state.fieldErrors.email[0]}</p>}
-          {state?.message && (
-            <p
-              className={`${state.success ? "text-text" : "text-accent1"} mt-6`}
-            >
-              {state.message}
-            </p>
-          )}
-        </form>
+            {state.fieldErrors?.email?.[0] && (
+              <p>{state.fieldErrors.email[0]}</p>
+            )}
+            {state?.message && (
+              <p
+                className={`${state.success ? "text-text" : "text-accent1"} mt-6`}
+              >
+                {state.message}
+              </p>
+            )}
+          </form>
+        </div>
       </section>
     </>
   );
