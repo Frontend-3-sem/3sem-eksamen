@@ -7,13 +7,15 @@ import { initialBookingForm } from "@/app/schema/bookingSchema";
 import { useActionState } from "react";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 // Components
 import Button from "../general/Button";
 import EventSelect from "./EventSelect";
 import TableOverview from "./TableOverview";
 
-const BookingForm = ({ events, tables }) => {
+const BookingForm = ({ events, tables, reservations }) => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const chosenId = searchParams.get("eventId");
   const chosenEvent = events.find((event) => String(event.id) === chosenId);
@@ -28,25 +30,12 @@ const BookingForm = ({ events, tables }) => {
     ...initialBookingForm,
     eventId: chosenEvent ? chosenEvent.id : initialBookingForm.eventId,
   });
-  const [reservations, setReservations] = useState([]);
+
   const [showEventHint, setShowEventHint] = useState(false);
 
   useEffect(() => {
     if (state.success) setFormFields(initialBookingForm);
   }, [state]);
-
-  useEffect(() => {
-    if (!formFields.eventId) {
-      return;
-    }
-    const reservationUrl = `${process.env.NEXT_PUBLIC_API_URL}/reservations?eventId=${formFields.eventId}`;
-    async function fetchReservations() {
-      const response = await fetch(reservationUrl);
-      const eventReservations = await response.json();
-      setReservations(eventReservations);
-    }
-    fetchReservations();
-  }, [formFields.eventId]);
 
   const selectedEvent = events.find((event) => event.id === formFields.eventId);
 
@@ -64,7 +53,9 @@ const BookingForm = ({ events, tables }) => {
     setFormFields((currentFields) => ({
       ...currentFields,
       eventId: value,
+      table: initialBookingForm.table,
     }));
+    router.replace(`/booking?eventId=${value}`, { scroll: false });
   }
 
   function handleTableSelect(tableId, id: string) {

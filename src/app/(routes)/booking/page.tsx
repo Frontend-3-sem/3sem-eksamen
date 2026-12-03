@@ -8,10 +8,20 @@ import BookingForm from "@/app/components/booking/BookingForm";
 import PageHeader from "@/app/components/general/PageHeader";
 import Header from "@/app/components/general/Header";
 
-const Booking = async () => {
+const Booking = async ({ searchParams }) => {
+  const { eventId } = await searchParams;
+
   const url = `${process.env.NEXT_PUBLIC_API_URL}/events`;
   const response = await fetch(url);
   const events = await response.json();
+
+  let reservations = [];
+  if (eventId) {
+    const reservationUrl = `${process.env.NEXT_PUBLIC_API_URL}/reservations?eventId=${eventId}`;
+    const reservationResponse = await fetch(reservationUrl);
+    reservations = await reservationResponse.json();
+  }
+
   const tables = [
     { tableId: 1, capacity: 4 },
     { tableId: 2, capacity: 4 },
@@ -34,7 +44,11 @@ const Booking = async () => {
       <Header />
       <PageHeader title="Book table" />
       <Suspense fallback={<p>Loading...</p>}>
-        <BookingForm events={events} tables={tables} />
+        <BookingForm
+          events={events}
+          tables={tables}
+          reservations={reservations}
+        />
       </Suspense>
     </>
   );
