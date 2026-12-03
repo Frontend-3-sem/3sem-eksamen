@@ -1,6 +1,7 @@
 // Utils
 
 // Next
+import { Suspense } from "react";
 
 // Components
 import BookingForm from "@/app/components/booking/BookingForm";
@@ -30,11 +31,11 @@ const Booking = async () => {
   ];
   return (
     <>
-      <div>
-        <Header />
-        <PageHeader title="Book table" />
+      <Header />
+      <PageHeader title="Book table" />
+      <Suspense fallback={<p>Loading...</p>}>
         <BookingForm events={events} tables={tables} />
-      </div>
+      </Suspense>
     </>
   );
 };
