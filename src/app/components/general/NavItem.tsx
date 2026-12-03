@@ -49,9 +49,8 @@ const AnimationLink = ({
         onMouseLeave={() => setHovered(null)}
         onFocus={() => setHovered(href)}
         onBlur={() => setHovered(null)}
-
         href={href}
-        className={`relative block overflow-hidden bg-background whitespace-nowrap ${active ? "text-accent1" : "text-white"}`}
+        className={`focus:outline-0 relative block overflow-hidden bg-background whitespace-nowrap ${active ? "text-accent1" : "text-white"}`}
       >
         <div>
           {letters.map((c, index) => {

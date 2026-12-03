@@ -86,9 +86,9 @@ const Footer = () => {
         <div className="flex flex-col items-center justify-center">
           <p>Stay connected with us</p>
           <div className="flex gap-6 justify-center mt-4">
-            <FaFacebookF className="border-solid border-2 border-text size-10 p-2" />
-            <FaXTwitter className="border-solid border-2 border-text size-10 p-2" />
-            <FaInstagram className="border-solid border-2 border-text size-10 p-2" />
+            <FaFacebookF className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
+            <FaXTwitter className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
+            <FaInstagram className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
           </div>
         </div>
         <div className="md:hidden flex flex-col items-center mt-6 mb-4">

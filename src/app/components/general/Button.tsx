@@ -6,7 +6,13 @@ import { linearGradient } from "motion/react-client";
 
 // Components
 
-const Button = ({ className, type, children, variant = "primary" }) => {
+const Button = ({
+  className,
+  type,
+  children,
+  variant = "primary",
+  href = "",
+}) => {
   const baseStyles =
     "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
 
@@ -40,7 +46,7 @@ const Button = ({ className, type, children, variant = "primary" }) => {
 
   const buttonClasses = `${baseStyles} ${variants[variant]}`;
   return (
-    <motion.button
+    <motion.a
       variants={animations[variant]}
       initial="rest"
       animate="rest"
@@ -50,6 +56,7 @@ const Button = ({ className, type, children, variant = "primary" }) => {
         duration: 0.4,
       }}
       className={`${buttonClasses} ${className}`}
+      href={href}
       type={type}
     >
       {children}
@@ -89,7 +96,7 @@ const Button = ({ className, type, children, variant = "primary" }) => {
           />
         </>
       )}
-    </motion.button>
+    </motion.a>
   );
 };
 export default Button;

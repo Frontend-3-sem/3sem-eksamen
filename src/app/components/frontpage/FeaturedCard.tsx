@@ -66,11 +66,14 @@ const FeaturedCard = ({
             }}
             transition={{ duration: 0.4 }}
           >
-            <Link href={`/booking?eventId=${id}`} className="block">
-              <Button type="" variant="gradient" className="absolute">
-                Book now
-              </Button>
-            </Link>
+            <Button
+              href={`/booking?eventId=${id}`}
+              type=""
+              variant="gradient"
+              className="absolute block"
+            >
+              Book now
+            </Button>
           </motion.div>
           <motion.div
             className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit p-6 pb-20 bg-background/80"

@@ -37,11 +37,14 @@ const EventId = ({
             <h3>{ageLimit}</h3>
           </div>
 
-          <Link href={`/booking?eventId=${id}`}>
-            <Button type="" className="" variant="gradient">
-              Book now
-            </Button>
-          </Link>
+          <Button
+            type=""
+            href={`/booking?eventId=${id}`}
+            className=""
+            variant="gradient"
+          >
+            Book now
+          </Button>
         </div>
       </div>
     </article>

@@ -46,9 +46,7 @@ const FetchEvents = async ({ page }) => {
       </div>
       <div className="flex justify-center gap-6 mt-12">
         {page > 1 && (
-          <Link href={`?page=${page - 1}`}>
-            <ArrowButton variant="left" />
-          </Link>
+          <ArrowButton href={`?page=${page - 1}`} variant="leftLink" />
         )}
         <div className="flex justify-center gap-6 items-center">
           <Link
@@ -71,9 +69,7 @@ const FetchEvents = async ({ page }) => {
           </Link>
         </div>
         {page < totalPages && (
-          <Link href={`?page=${page + 1}`}>
-            <ArrowButton variant="right" />
-          </Link>
+          <ArrowButton href={`?page=${page + 1}`} variant="rightLink" />
         )}
       </div>
     </>
