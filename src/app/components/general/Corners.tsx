@@ -1,5 +1,5 @@
 const base =
-  "absolute aspect-square h-8 md:h-14 bg-accent1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100";
+  "absolute aspect-square h-8 md:h-14 bg-accent1 opacity-0 transition duration-300 group-focus:translate-x-0 group-focus:translate-y-0 group-focus:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100";
 
 export function Corners() {
   return (

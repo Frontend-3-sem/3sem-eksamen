@@ -25,7 +25,7 @@ const EventSelect = ({ value, onSelectChange, events }) => {
           location: event.location,
         }))}
       >
-        <SelectTrigger className="w-full border border-text focus:outline-0 focus:border-accent1 rounded-none text-(length:--fluid-p)">
+        <SelectTrigger className="w-full border border-text focus:outline-0 hover:border-accent1 focus:border-accent1 rounded-none text-(length:--fluid-p)">
           <SelectValue placeholder="Choose Event" />
         </SelectTrigger>
         <SelectContent

@@ -6,11 +6,16 @@ import { linearGradient } from "motion/react-client";
 
 // Components
 
-const Button = ({ className, type, children, variant = "primary" }) => {
-  // Base styles shared by all buttons
+const Button = ({
+  className,
+  type,
+  children,
+  variant = "primary",
+  href = "",
+}) => {
   const baseStyles =
-    "font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
-  // Variant-specific styles
+    "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit p-3 h-auto cursor-pointer";
+
   const shine =
     "relative before:absolute before:-inset-[2px] before:border-2 before:border-text before:mask-(--corner-shine)";
   const variants = {
@@ -38,18 +43,20 @@ const Button = ({ className, type, children, variant = "primary" }) => {
       hover: { borderColor: "#ffffff" },
     },
   };
-  // Combine base styles with variant styles
+
   const buttonClasses = `${baseStyles} ${variants[variant]}`;
   return (
-    <motion.button
+    <motion.a
       variants={animations[variant]}
       initial="rest"
       animate="rest"
       whileHover="hover"
+      whileFocus="hover"
       transition={{
         duration: 0.4,
       }}
       className={`${buttonClasses} ${className}`}
+      href={href}
       type={type}
     >
       {children}
@@ -89,7 +96,7 @@ const Button = ({ className, type, children, variant = "primary" }) => {
           />
         </>
       )}
-    </motion.button>
+    </motion.a>
   );
 };
 export default Button;

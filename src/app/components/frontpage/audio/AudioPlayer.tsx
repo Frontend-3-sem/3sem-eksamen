@@ -16,6 +16,7 @@ import { Slider } from "@/components/ui/slider";
 import Image from "next/image";
 import SectionGeneral from "../../general/SectionGeneral";
 import * as motion from "motion/react-client";
+import ArrowButton from "../../general/ArrowButton";
 
 // Songs
 const songs = [
@@ -40,7 +41,7 @@ const songs = [
     image: "/assets/content-img/cover4.jpg",
   },
   {
-    title: "Club Party Dance Music",
+    title: "Party Music",
     audio: "/assets/media/monume-club-party-dance-music-629788.mp3",
     image: "/assets/content-img/cover6.jpg",
   },
@@ -195,12 +196,17 @@ const AudioPlayer = () => {
               </div>
 
               <div className="flex items-center justify-between gap-4">
-                <button aria-label="Previous song" onClick={handlePreviousSong}>
+                <button
+                  aria-label="Previous song"
+                  className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
+                  onClick={handlePreviousSong}
+                >
                   <FaBackwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
                 <button
                   aria-label={isPlaying ? "Pause" : "Play"}
                   onClick={handlePlay}
+                  className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                 >
                   {isPlaying ? (
                     <FaRegCirclePause className="size-10 hover:cursor-pointer hover:text-accent1" />
@@ -208,16 +214,25 @@ const AudioPlayer = () => {
                     <FaRegCirclePlay className="size-10 hover:cursor-pointer hover:text-accent1" />
                   )}
                 </button>
-                <button aria-label="Next song" onClick={handleNextSong}>
+                <button
+                  aria-label="Next song"
+                  className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
+                  onClick={handleNextSong}
+                >
                   <FaForwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
-                <button aria-label="Shuffle" onClick={handleShuffle}>
+                <button
+                  aria-label="Shuffle"
+                  className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
+                  onClick={handleShuffle}
+                >
                   <FaShuffle className="size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
               </div>
               <div className="flex w-1/5 items-center gap-4">
                 <button
                   aria-label={volume > 0 ? "Tirn off music" : "Turn on music"}
+                  className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                   onClick={handleMute}
                 >
                   {volume > 0 ? (
@@ -238,28 +253,27 @@ const AudioPlayer = () => {
           </div>
         </div>
         <div className="flex w-full justify-between gap-4 mt-0">
-          <button
-            aria-label="Song carousel left"
+          <ArrowButton
             onClick={handleCarouselLeft}
             disabled={isDisabledLeft}
-          >
-            <FaCaretLeft
-              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledLeft ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
-            />
-          </button>
+            variant="left"
+            className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+          />
+
           <div className="flex w-full">
             {songs
               .slice(startIndex, startIndex + VISIBLE_SONGS)
               .map((song, index) => {
                 return (
-                  <motion.div
+                  <motion.button
                     key={song.title}
                     aria-label={`${song.title} song cover`}
-                    className="w-1/5 stackcontainer overflow-hidden relative"
+                    className="w-1/5 stackcontainer overflow-hidden relative focus:outline-0"
                     variants={animations}
                     initial="rest"
                     animate="rest"
                     whileHover="hover"
+                    whileFocus="hover"
                     transition={{
                       duration: 0.4,
                     }}
@@ -272,17 +286,17 @@ const AudioPlayer = () => {
                       className="w-full h-auto stackitem opacity-75"
                     />
 
-                    <motion.button
+                    <motion.div
                       onClick={() => handleImageClick(index + startIndex)}
                       className=" flex justify-center stackitem cursor-pointer"
                       variants={{
                         rest: { y: "-20%" },
-                        hover: { y: "45%" },
+                        hover: { y: "35%" },
                       }}
                       transition={{ duration: 0.4 }}
                     >
                       <FaRegCirclePlay className="absolute size-10 text-accent1 hover:text-text" />
-                    </motion.button>
+                    </motion.div>
 
                     <motion.div
                       className="stackitem w-full absolute bottom-0 left-0 origin-bottom h-fit p-6 pb-10 bg-background"
@@ -310,19 +324,17 @@ const AudioPlayer = () => {
                       }}
                       transition={{ duration: 0.4 }}
                     ></motion.span>
-                  </motion.div>
+                  </motion.button>
                 );
               })}
           </div>
-          <button
-            aria-label="Song carousel right"
+
+          <ArrowButton
             onClick={handleCarouselRight}
             disabled={isDisabledRight}
-          >
-            <FaCaretRight
-              className={`border-solid border-2 border-text size-10 p-2 ${isDisabledRight ? "opacity-25 cursor-default" : "cursor-pointer hover:text-accent1"}`}
-            />
-          </button>
+            variant="right"
+            className={`${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+          />
         </div>
       </SectionGeneral>
     </>

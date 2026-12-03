@@ -60,16 +60,23 @@ function Hero() {
             transition={{ duration: 1.6, delay: 3 }}
             className="flex mt-8 gap-5"
           >
-            <Link href="/events">
-              <Button variant="secondary" type="button" className="">
-                View Events
-              </Button>
-            </Link>
-            <Link href="/booking">
-              <Button variant="gradient" type="button" className="">
-                Book table
-              </Button>
-            </Link>
+            <Button
+              href="/events"
+              variant="secondary"
+              type="button"
+              className=""
+            >
+              View Events
+            </Button>
+
+            <Button
+              href="/booking"
+              variant="gradient"
+              type="button"
+              className=""
+            >
+              Book table
+            </Button>
           </motion.div>
         </div>
       </section>

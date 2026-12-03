@@ -25,7 +25,7 @@ const TableElement = ({
   return (
     <>
       <button
-        className={`stackcontainer hover:underline hover:decoration-accent1 hover:underline-offset-4 ${reserved ? "cursor-default" : "cursor-pointer"} ${locked ? "opacity-50 hover:decoration-transparent cursor-default" : "cursor-pointer"}`}
+        className={`stackcontainer  ${locked || reserved ? "cursor default" : "cursor-pointer focus:scale-96 focus:outline-0 focus:underline focus:decoration-accent1 focus:underline-offset-4 hover:scale-98 hover:underline hover:decoration-accent1 hover:underline-offset-4"} ${locked ? "opacity-50" : ""}`}
         onClick={handleClick}
         disabled={reserved}
         aria-disabled={locked}

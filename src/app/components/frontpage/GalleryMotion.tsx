@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Corners } from "../general/Corners";
 import Button from "../general/Button";
 import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
+import ArrowButton from "../general/ArrowButton";
 
 type ImageData = {
   src: string;
@@ -57,10 +58,11 @@ function GalleryMotion({ images, index, className = "" }: Props) {
 
   return (
     <>
-      <motion.section
-        className={` group relative overflow-hidden ${className}`}
+      <motion.button
+        className={`focus:outline-0 group relative overflow-hidden ${className}`}
         initial="rest"
         whileHover="hover"
+        whileFocus="hover"
         onClick={open}
       >
         <motion.div
@@ -88,7 +90,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
         >
           <Corners />
         </motion.span>
-      </motion.section>
+      </motion.button>
 
       <dialog
         ref={dialogRef}
@@ -155,22 +157,17 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                     className="h-full w-full object-cover"
                   />
 
-                  <button
-                    type="button"
-                    aria-label="Previous image"
-                    className="absolute left-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-left-14 lg:-left-25 md:bg-transparent"
+                  <ArrowButton
+                    className="absolute left-2 top-1/2 z-20 -translate-y-1/2 md:-left-14 lg:-left-25 md:bg-transparent"
+                    variant="left"
                     onClick={goToPreviousImage}
-                  >
-                    <FaCaretLeft className="size-6" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    className="absolute right-2 top-1/2 z-20 -translate-y-1/2 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1 focus-visible:text-accent1 md:-right-14 lg:-right-25 md:bg-transparent"
+                  />
+
+                  <ArrowButton
+                    className="absolute right-2 top-1/2 z-20 -translate-y-1/2 md:-right-14 lg:-right-25 md:bg-transparent"
+                    variant="right"
                     onClick={goToNextImage}
-                  >
-                    <FaCaretRight className="size-6" />
-                  </button>
+                  />
 
                   <span className="absolute inset-0 border-accent1 border-b z-10 pointer-events-none" />
                   <div className="absolute aspect-square h-12 bottom-0 right-0 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />

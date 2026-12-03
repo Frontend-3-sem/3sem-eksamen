@@ -8,6 +8,7 @@ import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 
 // Components
 import EventCard from "./EventCard";
+import ArrowButton from "../general/ArrowButton";
 
 export default async function AllEvents({ page }) {
   return (
@@ -45,9 +46,7 @@ const FetchEvents = async ({ page }) => {
       </div>
       <div className="flex justify-center gap-6 mt-12">
         {page > 1 && (
-          <Link href={`?page=${page - 1}`}>
-            <FaCaretLeft className="border-solid border-2 border-text size-10 p-2" />
-          </Link>
+          <ArrowButton href={`?page=${page - 1}`} variant="leftLink" />
         )}
         <div className="flex justify-center gap-6 items-center">
           <Link
@@ -70,9 +69,7 @@ const FetchEvents = async ({ page }) => {
           </Link>
         </div>
         {page < totalPages && (
-          <Link href={`?page=${page + 1}`}>
-            <FaCaretRight className="border-solid border-2 border-text size-10 p-2" />
-          </Link>
+          <ArrowButton href={`?page=${page + 1}`} variant="rightLink" />
         )}
       </div>
     </>

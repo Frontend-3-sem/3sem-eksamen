@@ -40,11 +40,14 @@ const EventCard = ({
           </div>
           <p className="text-subtle-text mb-16">{description}</p>
           <div className="flex justify-end">
-            <Link href={`/eventpage/${id}`}>
-              <Button type="" className="" variant="primary">
-                Read More
-              </Button>
-            </Link>
+            <Button
+              type=""
+              className=""
+              variant="primary"
+              href={`/eventpage/${id}`}
+            >
+              Read More
+            </Button>
           </div>
         </div>
       </article>
