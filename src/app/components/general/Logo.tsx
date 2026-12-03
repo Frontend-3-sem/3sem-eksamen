@@ -8,7 +8,7 @@ import Link from "next/link";
 const Logo = () => {
   return (
     <>
-      <Link href="/" className="block w-57 uppercase md:py-4">
+      <Link href="/" className="block w-57 uppercase md:py-4 hover:scale-98">
         <div className="font-bold md:text-[38px] text-[32px] trim">
           <span>Night</span>
           <span className="text-accent1">Club</span>

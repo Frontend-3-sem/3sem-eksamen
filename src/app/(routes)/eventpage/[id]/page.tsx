@@ -1,11 +1,11 @@
 import PageHeader from "@/app/components/general/PageHeader";
 import Image from "next/image";
-import EventId from "@/app/components/eventlist/EventId";
+import EventId from "@/app/components/eventdetails/EventId";
 import formatDate from "@/app/utils/formatDate";
 import formatYear from "@/app/utils/formatYear";
 import formatTime from "@/app/utils/formatTime";
-import Comment from "@/app/components/eventlist/Comment";
-import CommentForm from "@/app/components/eventlist/CommentForm";
+import Comment from "@/app/components/eventdetails/Comment";
+import CommentForm from "@/app/components/eventdetails/CommentForm";
 import { Suspense } from "react";
 import SkeletonEvent from "@/components/ui/skeletonEvent";
 import Header from "@/app/components/general/Header";

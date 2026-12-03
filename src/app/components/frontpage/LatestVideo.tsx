@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import { motion, AnimatePresence } from "motion/react";
+import ArrowButton from "../general/ArrowButton";
 
 const videos = [
   "/assets/media/video-crowd.mp4",
@@ -42,12 +43,16 @@ function LatestVideo() {
             <span className="pointer-events-none absolute bottom-0 right-0 aspect-square h-16 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
           </div>
           <div className="flex justify-center mt-5 gap-5">
-            <button onClick={prev}>
-              <FaCaretLeft className="z-20 size-10 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1" />
-            </button>
-            <button onClick={next}>
-              <FaCaretRight className="z-20 size-10 cursor-pointer border-2 border-text bg-black/50 p-2 hover:text-accent1" />
-            </button>
+            <ArrowButton
+              onClick={prev}
+              variant="left"
+              className="z-20 bg-black/50"
+            />
+            <ArrowButton
+              onClick={next}
+              variant="right"
+              className="z-20 bg-black/50"
+            />
           </div>
         </div>
       </section>

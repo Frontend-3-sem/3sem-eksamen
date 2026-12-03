@@ -36,7 +36,7 @@ const ContactForm = () => {
             placeholder="Your Name"
             value={formFields.name}
             onChange={handleClick}
-            className="p-4 w-full border-2 border-text focus:outline-0 focus:border-accent1"
+            className="p-4 w-full border-2 border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
           />
           {state.fieldErrors?.name?.[0] && (
             <p className="text-accent1">{state.fieldErrors.name[0]}</p>
@@ -47,7 +47,7 @@ const ContactForm = () => {
             placeholder="Your Email"
             value={formFields.email}
             onChange={handleClick}
-            className="p-4 w-full border-2 border-text focus:outline-0 focus:border-accent1"
+            className="p-4 w-full border-2 border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
           />
           {state.fieldErrors?.email?.[0] && (
             <p className="text-accent1">{state.fieldErrors.email[0]}</p>
@@ -59,7 +59,7 @@ const ContactForm = () => {
             placeholder="Your Message"
             value={formFields.content}
             onChange={handleClick}
-            className="p-4 w-full border-2 border-text focus:outline-0 focus:border-accent1 min-h-50"
+            className="p-4 w-full border-2 border-text hover:border-accent1 focus:outline-0 focus:border-accent1 min-h-50"
           ></textarea>
           {state.fieldErrors?.content?.[0] && (
             <p className="text-accent1">{state.fieldErrors.content[0]}</p>

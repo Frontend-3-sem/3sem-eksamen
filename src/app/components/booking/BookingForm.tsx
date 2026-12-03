@@ -104,7 +104,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 placeholder="Your Name"
                 value={formFields.name}
                 onChange={handleChange}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
+                className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.name?.[0] && (
                 <p className="mt-2 text-accent1">{state.fieldErrors.name[0]}</p>
@@ -117,7 +117,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 placeholder="Your Email"
                 value={formFields.email}
                 onChange={handleChange}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
+                className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.email?.[0] && (
                 <p className="mt-2 text-accent1">
@@ -159,7 +159,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 max="8"
                 value={formFields.guests}
                 onChange={handleChange}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
+                className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
               />
               {state.fieldErrors?.guests?.[0] && (
                 <p className="mt-2 text-accent1">
@@ -175,7 +175,7 @@ const BookingForm = ({ events, tables, reservations }) => {
               />
               {showEventHint && !formFields.eventId && (
                 <p className="mt-2 text-accent1">
-                  Choose an event before you pick a table.
+                  Please choose an event before you pick a table.
                 </p>
               )}
               {state.fieldErrors?.eventId?.[0] && (
@@ -191,7 +191,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 placeholder="Your Phone Number"
                 value={formFields.phone}
                 onChange={handleChange}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1"
+                className="p-4 w-full border border-text focus:outline-0 hover:border-accent1 focus:border-accent1"
               />
               {state.fieldErrors?.phone?.[0] && (
                 <p className="mt-2 text-accent1">
@@ -206,7 +206,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 placeholder="Your Comment"
                 value={formFields.content}
                 onChange={handleChange}
-                className="p-4 w-full border border-text focus:outline-0 focus:border-accent1 min-h-50"
+                className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1 min-h-50"
               ></textarea>
               {state.fieldErrors?.content?.[0] && (
                 <p className="text-accent1">{state.fieldErrors.content[0]}</p>
