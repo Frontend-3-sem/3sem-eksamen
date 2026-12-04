@@ -1,9 +1,4 @@
-// Utils
-
-// Next
 import { usePathname } from "next/navigation";
-
-// Components
 
 export type NavigationItem = {
   href: string;
@@ -17,6 +12,7 @@ export const navigation: NavigationItem[] = [
   { href: "/contact", name: "Contact us" },
 ];
 
+// AI-hjælp til TypeScript: foreslog returtypen (path: string) => boolean,
 export function useActivePath(): (path: string) => boolean {
   const pathname = usePathname();
 
@@ -29,3 +25,5 @@ export function useActivePath(): (path: string) => boolean {
 
   return isActivePath;
 }
+
+
