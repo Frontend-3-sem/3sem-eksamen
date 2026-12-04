@@ -1,18 +1,18 @@
 "use client";
 
-// Utils
+
 import { initialCommentForm } from "@/app/schema/commentSchema";
 import postComment from "@/app/utils/postComment";
 
-// Next
+
 import { useActionState, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-// Components
+
 import Button from "../general/Button";
 
 const CommentForm = ({ eventId }) => {
-  // States
+
   const [state, postCommentAction, isPending] = useActionState(postComment, {
     success: null,
     message: "",
@@ -29,7 +29,7 @@ const CommentForm = ({ eventId }) => {
     }
   }, [state.success, router]);
 
-  // Eventhandlers
+
   function handleChange(event) {
     const { name, value } = event.target;
 

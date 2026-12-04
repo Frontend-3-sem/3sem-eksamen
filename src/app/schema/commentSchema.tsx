@@ -1,4 +1,5 @@
 import * as z from "zod";
+// AI brugt til at finde rigtigt regex til name
 export const Comment = z.object({
   name: z
     .string()

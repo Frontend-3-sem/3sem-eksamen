@@ -19,6 +19,8 @@ export default function Loader({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      {/* AI-bidrag: ChatGPT har foreslået brugen af AnimatePresence til fade-out-animationen. */}
+      {/* Derefter undersøgt nærmere i dokumentationen */}
       <AnimatePresence>
         {isLoading && (
           <motion.div

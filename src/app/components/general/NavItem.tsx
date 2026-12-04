@@ -23,6 +23,9 @@ type AnimationLinkProps = {
   href: string;
   children: string;
   hovered: string | null;
+
+  // AI-foreslået: typen til hover-state (string | null) og setHovered (=> void).
+  // Betydningen er tjekket i den officielle dokumentation.
   setHovered: (value: string | null) => void;
 };
 
@@ -95,6 +98,8 @@ const AnimationLink = ({
           })}
         </div>
       </motion.a>
+
+      {/* AI-foreslået: samme layoutId i alle links, så Motion glider linjen mellem dem */}
 
       <div className="mt-2 h-0.5">
         {showLine && (

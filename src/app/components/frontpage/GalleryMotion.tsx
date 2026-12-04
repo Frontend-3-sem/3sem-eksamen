@@ -3,9 +3,9 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+
 import { Corners } from "../general/Corners";
 import Button from "../general/Button";
-import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import ArrowButton from "../general/ArrowButton";
 
 type ImageData = {
@@ -43,6 +43,8 @@ function GalleryMotion({ images, index, className = "" }: Props) {
   const thumb = images[index];
   const current = images[activeImage];
 
+  // AI har hjulpet med % beregningen.
+
   const goToNextImage = () => {
     setActiveImage((i) => (i + 1) % images.length);
   };
@@ -69,7 +71,6 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           className="h-full"
           initial={{ x: -120, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
-          // viewport={{ once: true, amount: 0.2 }}
           transition={{
             ease: "easeOut",
             duration: 0.8,
@@ -92,6 +93,8 @@ function GalleryMotion({ images, index, className = "" }: Props) {
         </motion.span>
       </motion.button>
 
+      {/* AI har hjulpet med implementeringen af dialog-elementet
+    til lightbox-funktionen. Koden er efterfølgende tilpasset projektet. */}
       <dialog
         ref={dialogRef}
         aria-label="Gallery image viewer"
